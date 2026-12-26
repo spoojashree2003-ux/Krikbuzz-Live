@@ -1,0 +1,50 @@
+/* Arena theme: deep navy, electric blue, gold. Applies in dark mode. */
+.arena-sidebar, .arena-search { display: none; }
+.arena-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.arena-tabs button { padding: 8px 18px; border-radius: 999px; border: 1px solid #8aa4d655; background: transparent; color: inherit; cursor: pointer; }
+.arena-tabs button[aria-pressed="true"] { background: #0a6cff; border-color: #0a6cff; color: #fff; }
+
+body[data-krikbuzz-theme="dark"], .app-shell[data-theme="dark"], .app-shell[data-theme="dark"] .page { background: #020b26; color: #eaf1ff; }
+.app-shell[data-theme="dark"] .topbar { background: #04102f; border-color: #16306b; }
+.app-shell[data-theme="dark"] .brand { text-transform: uppercase; font-weight: 800; color: #fff; }
+.app-shell[data-theme="dark"] .brand em { color: #1684ff; font-style: normal; }
+.app-shell[data-theme="dark"] .panel { background: linear-gradient(160deg, #0a1b48, #07143a); border: 1px solid #1b3575; border-radius: 14px; }
+.app-shell[data-theme="dark"] .eyebrow { display: none; }
+.app-shell[data-theme="dark"] :is(.match-card, .upcoming-row, .match-day-stats > div) { background: #0b1d4d; border-color: #1b3575; }
+.app-shell[data-theme="dark"] :is(.match-card.selected, .upcoming-row.selected) { border-color: #1684ff; box-shadow: inset 3px 0 #1684ff; }
+.app-shell[data-theme="dark"] :is(input, textarea, select) { background: #0b1b49; border: 1px solid #28468f; color: #fff; }
+.app-shell[data-theme="dark"] :is(.ask-form button, .chat-panel form button, .summary-btn, .filter-row button.selected) { background: #0a6cff; border-color: #0a6cff; color: #fff; }
+.app-shell[data-theme="dark"] .live-dot:not(.result):not(.upcoming) { background: #e11d3f; color: #fff; border-radius: 999px; padding: 3px 9px; }
+.app-shell[data-theme="dark"] .live-dot.upcoming { color: #4ea1ff; }
+.app-shell[data-theme="dark"] .prediction-panel { background: linear-gradient(150deg, #1b1366, #3a0d73); border-color: #6330c9; }
+.app-shell[data-theme="dark"] .prediction-options button.selected { background: #0a5bd6; color: #fff; }
+
+/* Stadium-lights hero. Add client/public/hero.webp to show your own player art. */
+.app-shell[data-theme="dark"] .scoreboard-panel {
+  background: url("/hero.webp") right bottom / auto 100% no-repeat,
+    radial-gradient(ellipse at 82% 0, #5aa9ff99, transparent 42%),
+    linear-gradient(180deg, #06163f 45%, #0b4a3a);
+}
+.app-shell[data-theme="dark"] .scoreboard-main { background: transparent; border: 0; color: #fff; }
+.app-shell[data-theme="dark"] .score-number { font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 800; color: #fff; }
+.app-shell[data-theme="dark"] .chase-note { background: transparent; color: #ffd21e; font-weight: 700; text-align: center; font-size: 1.05rem; }
+.app-shell[data-theme="dark"] .commentary-line { background: #020b26aa; }
+
+@media (min-width: 1181px) {
+  .desktop-nav-wrap, .app-shell .page-intro .eyebrow { display: none; }
+  .arena-search { display: block; width: 280px; padding: 10px 16px; border-radius: 12px; border: 1px solid #8aa4d655; }
+  .app-shell .page { max-width: none; margin: 0; padding-left: 224px; padding-right: 16px; }
+  .arena-sidebar { display: flex; flex-direction: column; gap: 22px; position: fixed; left: 0; top: 70px; bottom: 0; width: 208px; padding: 14px; overflow-y: auto; background: #04102f; color: #eaf1ff; z-index: 5; }
+  .arena-sidebar nav { display: grid; gap: 4px; }
+  .arena-sidebar button { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .arena-sidebar button:hover, .arena-sidebar button.home { background: #0a6cff; color: #fff; }
+  .arena-promo { display: grid; justify-items: center; padding: 60px 8px 16px; border-radius: 14px; border: 1px solid #1b3575; background: radial-gradient(circle at 50% 20%, #1684ff, #07143a 70%); font-size: 1.25rem; }
+  .arena-promo strong, .arena-promo small { color: #ffd21e; }
+  .arena-promo small { font-size: .85rem; }
+  .app-shell .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: auto 1fr; gap: 14px; align-items: start; }
+  .app-shell .layout > .middle-column { grid-column: 1; grid-row: 1; min-width: 0; }
+  .app-shell .layout > .left-column { grid-column: 1; grid-row: 2; position: static; max-height: none; overflow: visible; }
+  .app-shell .layout > .right-column { grid-column: 2; grid-row: 1 / span 2; }
+  .app-shell .right-column > * { flex-shrink: 0; }
+  .app-shell .left-column .match-list-scroll { display: grid; gap: 8px; }
+}

@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: krikbuzz-scraper
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: scraper
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: cd client && npm ci --include=dev && npm run build && cd ../server && npm ci
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Public HTTPS URL is deliberate: Render Free web services can send
+      # private-network requests but cannot receive them. Paid services can
+      # switch this to fromService.hostport for private networking.
+      - key: GROQ_API_KEY
+        sync: false
+      # Public HTTPS URL of the scraper
+      - key: SCORE_API
+        value: https://krikbuzz-scraper.onrender.com
+      - key: FRONTEND_ORIGIN
+        value: https://krikbuzz-live-iota-seven.vercel.app
