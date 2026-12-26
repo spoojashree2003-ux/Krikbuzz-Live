@@ -1,50 +1,500 @@
 /* Arena theme: deep navy, electric blue, gold. Applies in dark mode. */
-.arena-sidebar, .arena-search { display: none; }
-.arena-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.arena-tabs button { padding: 8px 18px; border-radius: 999px; border: 1px solid #8aa4d655; background: transparent; color: inherit; cursor: pointer; }
-.arena-tabs button[aria-pressed="true"] { background: #0a6cff; border-color: #0a6cff; color: #fff; }
+.arena-sidebar,
+.arena-search {
+  display: none;
+}
+.arena-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.arena-tabs button {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #8aa4d655;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.arena-tabs button[aria-pressed="true"] {
+  background: #0a6cff;
+  border-color: #0a6cff;
+  color: #fff;
+}
 
-body[data-krikbuzz-theme="dark"], .app-shell[data-theme="dark"], .app-shell[data-theme="dark"] .page { background: #020b26; color: #eaf1ff; }
-.app-shell[data-theme="dark"] .topbar { background: #04102f; border-color: #16306b; }
-.app-shell[data-theme="dark"] .brand { text-transform: uppercase; font-weight: 800; color: #fff; }
-.app-shell[data-theme="dark"] .brand em { color: #1684ff; font-style: normal; }
-.app-shell[data-theme="dark"] .panel { background: linear-gradient(160deg, #0a1b48, #07143a); border: 1px solid #1b3575; border-radius: 14px; }
-.app-shell[data-theme="dark"] .eyebrow { display: none; }
-.app-shell[data-theme="dark"] :is(.match-card, .upcoming-row, .match-day-stats > div) { background: #0b1d4d; border-color: #1b3575; }
-.app-shell[data-theme="dark"] :is(.match-card.selected, .upcoming-row.selected) { border-color: #1684ff; box-shadow: inset 3px 0 #1684ff; }
-.app-shell[data-theme="dark"] :is(input, textarea, select) { background: #0b1b49; border: 1px solid #28468f; color: #fff; }
-.app-shell[data-theme="dark"] :is(.ask-form button, .chat-panel form button, .summary-btn, .filter-row button.selected) { background: #0a6cff; border-color: #0a6cff; color: #fff; }
-.app-shell[data-theme="dark"] .live-dot:not(.result):not(.upcoming) { background: #e11d3f; color: #fff; border-radius: 999px; padding: 3px 9px; }
-.app-shell[data-theme="dark"] .live-dot.upcoming { color: #4ea1ff; }
-.app-shell[data-theme="dark"] .prediction-panel { background: linear-gradient(150deg, #1b1366, #3a0d73); border-color: #6330c9; }
-.app-shell[data-theme="dark"] .prediction-options button.selected { background: #0a5bd6; color: #fff; }
+body[data-krikbuzz-theme="dark"],
+.app-shell[data-theme="dark"],
+.app-shell[data-theme="dark"] .page {
+  background: #020b26;
+  color: #eaf1ff;
+}
+.app-shell[data-theme="dark"] .topbar {
+  background: #04102f;
+  border-color: #16306b;
+}
+.app-shell[data-theme="dark"] .brand {
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #fff;
+}
+.app-shell[data-theme="dark"] .brand em {
+  color: #1684ff;
+  font-style: normal;
+}
+.app-shell[data-theme="dark"] .panel {
+  background: linear-gradient(160deg, #0a1b48, #07143a);
+  border: 1px solid #1b3575;
+  border-radius: 14px;
+}
+.app-shell[data-theme="dark"] .eyebrow {
+  display: none;
+}
+.app-shell[data-theme="dark"]
+  :is(.match-card, .upcoming-row, .match-day-stats > div) {
+  background: #0b1d4d;
+  border-color: #1b3575;
+}
+.app-shell[data-theme="dark"]
+  :is(.match-card.selected, .upcoming-row.selected) {
+  border-color: #1684ff;
+  box-shadow: inset 3px 0 #1684ff;
+}
+.app-shell[data-theme="dark"] :is(input, textarea, select) {
+  background: #0b1b49;
+  border: 1px solid #28468f;
+  color: #fff;
+}
+.app-shell[data-theme="dark"]
+  :is(
+    .ask-form button,
+    .chat-panel form button,
+    .summary-btn,
+    .filter-row button.selected
+  ) {
+  background: #0a6cff;
+  border-color: #0a6cff;
+  color: #fff;
+}
+.app-shell[data-theme="dark"] .live-dot:not(.result):not(.upcoming) {
+  background: #e11d3f;
+  color: #fff;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.app-shell[data-theme="dark"] .live-dot.upcoming {
+  color: #4ea1ff;
+}
+.app-shell[data-theme="dark"] .prediction-panel {
+  background: linear-gradient(150deg, #1b1366, #3a0d73);
+  border-color: #6330c9;
+}
+.app-shell[data-theme="dark"] .prediction-options button.selected {
+  background: #0a5bd6;
+  color: #fff;
+}
 
 /* Stadium-lights hero. Add client/public/hero.webp to show your own player art. */
 .app-shell[data-theme="dark"] .scoreboard-panel {
-  background: url("/hero.webp") right bottom / auto 100% no-repeat,
+  background:
+    url("/hero.webp") right bottom / auto 100% no-repeat,
     radial-gradient(ellipse at 82% 0, #5aa9ff99, transparent 42%),
     linear-gradient(180deg, #06163f 45%, #0b4a3a);
 }
-.app-shell[data-theme="dark"] .scoreboard-main { background: transparent; border: 0; color: #fff; }
-.app-shell[data-theme="dark"] .score-number { font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 800; color: #fff; }
-.app-shell[data-theme="dark"] .chase-note { background: transparent; color: #ffd21e; font-weight: 700; text-align: center; font-size: 1.05rem; }
-.app-shell[data-theme="dark"] .commentary-line { background: #020b26aa; }
+.app-shell[data-theme="dark"] .scoreboard-main {
+  background: transparent;
+  border: 0;
+  color: #fff;
+}
+.app-shell[data-theme="dark"] .score-number {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 800;
+  color: #fff;
+}
+.app-shell[data-theme="dark"] .chase-note {
+  background: transparent;
+  color: #ffd21e;
+  font-weight: 700;
+  text-align: center;
+  font-size: 1.05rem;
+}
+.app-shell[data-theme="dark"] .commentary-line {
+  background: #020b26aa;
+}
 
 @media (min-width: 1181px) {
-  .desktop-nav-wrap, .app-shell .page-intro .eyebrow { display: none; }
-  .arena-search { display: block; width: 280px; padding: 10px 16px; border-radius: 12px; border: 1px solid #8aa4d655; }
-  .app-shell .page { max-width: none; margin: 0; padding-left: 224px; padding-right: 16px; }
-  .arena-sidebar { display: flex; flex-direction: column; gap: 22px; position: fixed; left: 0; top: 70px; bottom: 0; width: 208px; padding: 14px; overflow-y: auto; background: #04102f; color: #eaf1ff; z-index: 5; }
-  .arena-sidebar nav { display: grid; gap: 4px; }
-  .arena-sidebar button { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .arena-sidebar button:hover, .arena-sidebar button.home { background: #0a6cff; color: #fff; }
-  .arena-promo { display: grid; justify-items: center; padding: 60px 8px 16px; border-radius: 14px; border: 1px solid #1b3575; background: radial-gradient(circle at 50% 20%, #1684ff, #07143a 70%); font-size: 1.25rem; }
-  .arena-promo strong, .arena-promo small { color: #ffd21e; }
-  .arena-promo small { font-size: .85rem; }
-  .app-shell .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: auto 1fr; gap: 14px; align-items: start; }
-  .app-shell .layout > .middle-column { grid-column: 1; grid-row: 1; min-width: 0; }
-  .app-shell .layout > .left-column { grid-column: 1; grid-row: 2; position: static; max-height: none; overflow: visible; }
-  .app-shell .layout > .right-column { grid-column: 2; grid-row: 1 / span 2; }
-  .app-shell .right-column > * { flex-shrink: 0; }
-  .app-shell .left-column .match-list-scroll { display: grid; gap: 8px; }
+  .desktop-nav-wrap,
+  .app-shell .page-intro .eyebrow {
+    display: none;
+  }
+  .arena-search {
+    display: block;
+    width: 280px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid #8aa4d655;
+  }
+  .app-shell .page {
+    max-width: none;
+    margin: 0;
+    padding-left: 224px;
+    padding-right: 16px;
+  }
+  .arena-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: fixed;
+    left: 0;
+    top: 70px;
+    bottom: 0;
+    width: 208px;
+    padding: 14px;
+    overflow-y: auto;
+    background: #04102f;
+    color: #eaf1ff;
+    z-index: 5;
+  }
+  .arena-sidebar nav {
+    display: grid;
+    gap: 4px;
+  }
+  .arena-sidebar button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .arena-sidebar button:hover,
+  .arena-sidebar button.home {
+    background: #0a6cff;
+    color: #fff;
+  }
+  .arena-promo {
+    display: grid;
+    justify-items: center;
+    padding: 60px 8px 16px;
+    border-radius: 14px;
+    border: 1px solid #1b3575;
+    background: radial-gradient(circle at 50% 20%, #1684ff, #07143a 70%);
+    font-size: 1.25rem;
+  }
+  .arena-promo strong,
+  .arena-promo small {
+    color: #ffd21e;
+  }
+  .arena-promo small {
+    font-size: 0.85rem;
+  }
+  .app-shell .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    grid-template-rows: auto 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .app-shell .layout > .middle-column {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .app-shell .layout > .left-column {
+    grid-column: 1;
+    grid-row: 2;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .app-shell .layout > .right-column {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .app-shell .right-column > * {
+    flex-shrink: 0;
+  }
+  .app-shell .left-column .match-list-scroll {
+    display: grid;
+    gap: 8px;
+  }
+}
+
+/* Match-centre layout from the dashboard mockup (dark theme). */
+.team-crest,
+.match-tabs {
+  display: none;
+}
+.app-shell[data-theme="dark"] .panel {
+  border-color: #1d55c9;
+  box-shadow: 0 0 14px #0a6cff30;
+}
+.app-shell[data-theme="dark"] .scoreboard-main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.app-shell[data-theme="dark"] .scoreboard-main::before {
+  content: "VS";
+  grid-column: 2;
+  grid-row: 1;
+  font-weight: 800;
+  padding: 22px 10px;
+  border-inline: 1px solid #2b63d6;
+}
+.app-shell[data-theme="dark"] .batting-team {
+  grid-column: 1;
+  grid-row: 1;
+}
+.app-shell[data-theme="dark"] .bowling-team {
+  grid-column: 3;
+  grid-row: 1;
+}
+.app-shell[data-theme="dark"] .commentary-box {
+  display: none;
+}
+.app-shell[data-theme="dark"] .team-crest {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  border: 3px solid #ffd21e;
+  background: radial-gradient(circle, #1684ff, #06163f);
+  font-weight: 800;
+}
+.app-shell[data-theme="dark"] .opponent-score {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 800;
+}
+.app-shell[data-theme="dark"] .chase-note {
+  width: fit-content;
+  margin: 12px auto;
+  padding: 8px 26px;
+  border: 1px solid #1684ff;
+  border-radius: 12px;
+  background: #06235f;
+  color: #fff;
+}
+.app-shell[data-theme="dark"] .match-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+.app-shell[data-theme="dark"] .match-tabs button {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 1px solid #24458f;
+  background: #06163f;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.app-shell[data-theme="dark"] .match-tabs button[aria-pressed="true"] {
+  background: #0a6cff;
+  border-color: #4ea1ff;
+}
+.app-shell[data-theme="dark"]
+  .scoreboard-panel:not([data-tab="stats"])
+  :is(.crease-panel, .stats-grid),
+.app-shell[data-theme="dark"]
+  .scoreboard-panel[data-tab="stats"]
+  .all-balls-section {
+  display: none;
+}
+.app-shell[data-theme="dark"] .all-ball-row {
+  border: 0;
+  border-bottom: 1px solid #16306b;
+  background: transparent;
+}
+.app-shell[data-theme="dark"] .all-ball-badge {
+  border-radius: 50%;
+  background: #cfe0ff;
+  color: #04102f;
+}
+.app-shell[data-theme="dark"] .all-ball-badge.boundary {
+  background: #16d9f5;
+}
+.app-shell[data-theme="dark"] .all-ball-badge.wicket {
+  background: #f01223;
+  color: #fff;
+}
+
+/* Ask the Match dock */
+.app-shell[data-theme="dark"] .ask-dock .ask-panel {
+  position: relative;
+  padding: 20px 24px 20px 150px;
+  min-height: 190px;
+  border: 2px solid #1684ff;
+  box-shadow: 0 0 24px #1684ff66;
+}
+.app-shell[data-theme="dark"] .ask-dock .ask-panel::before {
+  content: "🤖";
+  position: absolute;
+  left: 26px;
+  top: 40px;
+  font-size: 92px;
+  filter: drop-shadow(0 0 14px #1684ff);
+}
+.app-shell[data-theme="dark"] .ask-dock .ai-chip {
+  background: #4b25c9;
+  color: #fff;
+}
+.app-shell[data-theme="dark"] .ask-dock .ask-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.app-shell[data-theme="dark"] .ask-dock .ask-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 20px;
+  border-radius: 999px;
+}
+.app-shell[data-theme="dark"] .ask-dock .voice-btn {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  font-size: 30px;
+  color: #fff;
+  border: 3px solid #35bfff;
+  background: #0a3da8;
+  box-shadow:
+    0 0 0 8px #1684ff33,
+    0 0 28px #1684ff;
+}
+.app-shell[data-theme="dark"] .ask-dock .voice-btn.recording {
+  background: #e11d3f;
+}
+
+@media (min-width: 1181px) {
+  .app-shell .layout {
+    grid-template-rows: auto auto 1fr;
+  }
+  .app-shell .layout > .ask-dock {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .app-shell .layout > .left-column {
+    grid-row: 3;
+  }
+  .app-shell .layout > .right-column {
+    grid-row: 1 / span 3;
+  }
+  .app-shell .all-balls-list {
+    max-height: 260px;
+    overflow-y: auto;
+  }
+}
+
+/* Mockup artwork and sample match */
+.app-shell[data-theme="dark"] .scoreboard-panel {
+  background:
+    linear-gradient(#06163faa, #06163fcc),
+    url("/stadium.jpg") top center / cover;
+}
+.app-shell[data-theme="dark"] .ask-dock .ask-panel::before {
+  content: "";
+  width: 120px;
+  height: 140px;
+  top: 24px;
+  left: 16px;
+  background: url("/robot.png") center / contain no-repeat;
+  filter: none;
+}
+.app-shell[data-theme="dark"] .topbar {
+  background: #04102f;
+}
+.app-shell[data-theme="dark"] .arena-promo {
+  background:
+    url("/trophy.png") center 8px / 70px no-repeat,
+    #07143a;
+  padding-top: 110px;
+}
+.app-shell[data-theme="dark"] .right-column [class*="chat"]:not(button) {
+  background-color: #07143a;
+  background-image: none;
+  color: #eaf1ff;
+}
+.app-shell[data-theme="dark"]
+  .right-column
+  [class*="chat"]
+  :is(p, span, b, small, strong) {
+  color: #eaf1ff;
+}
+
+/* Shorter fan chat */
+.app-shell .right-column .chat-panel {
+  height: 380px !important;
+  min-height: 0 !important;
+  max-height: 380px !important;
+}
+.app-shell .right-column .chat-body {
+  min-height: 0 !important;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Matches and Coming up side by side */
+@media (min-width: 1181px) {
+  .app-shell .layout > .left-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+  }
+  .app-shell .left-column > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+  }
+  .app-shell .left-column > .match-list-panel {
+    grid-column: 1;
+  }
+  .app-shell .left-column > .upcoming-panel {
+    grid-column: 2;
+    height: 560px;
+    overflow-y: auto;
+  }
+  .app-shell .left-column > .match-list-panel {
+    height: 560px;
+    overflow-y: auto;
+  }
+  .app-shell .upcoming-panel .upcoming-row {
+    padding: 12px 14px;
+  }
+}
+
+/* Force side by side from tablet width up */
+@media (min-width: 700px) {
+  .app-shell .left-column {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 14px;
+  }
+  .app-shell .left-column > * {
+    grid-column: 1 / -1 !important;
+  }
+  .app-shell .left-column > .match-list-panel {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    height: 560px;
+    overflow-y: auto;
+  }
+  .app-shell .left-column > .upcoming-panel {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    height: 560px;
+    overflow-y: auto;
+  }
 }

@@ -2742,6 +2742,7 @@ function Dashboard({
                   <>
                     <div className="scoreboard-main">
                       <div className="batting-team">
+                        <span className="team-crest" aria-hidden="true">{String(scoreName || "?").slice(0, 3).toUpperCase()}</span>
                         <div className="team-title">🏏 {scoreName}</div>
                         <div className="score-number">
                           {displayRuns ?? "—"}/{displayWickets ?? "—"}
@@ -2770,6 +2771,7 @@ function Dashboard({
                         )}
                       </div>
                       <div className="bowling-team">
+                        <span className="team-crest" aria-hidden="true">{String(opponentName || "?").slice(0, 3).toUpperCase()}</span>
                         <div className="team-title">🏏 {opponentName}</div>
                         <div className="opponent-score">
                           {realOtherInnings
@@ -2833,6 +2835,15 @@ function Dashboard({
                         <b>{liveExternal?.target ?? "—"}</b>
                         <small>Target</small>
                       </div>
+                    </div>
+                    <div className="match-tabs" role="group" aria-label="Match view">
+                      {[["balls", "Ball-by-ball"], ["stats", "Stats"]].map(([key, label], i) => (
+                        <button type="button" key={key} aria-pressed={i === 0}
+                          onClick={({ currentTarget: b }) => {
+                            b.closest(".scoreboard-panel").dataset.tab = key;
+                            [...b.parentElement.children].forEach((el) => el.setAttribute("aria-pressed", el === b));
+                          }}>{label}</button>
+                      ))}
                     </div>
                     <div className="recent-section all-balls-section">
                       <div className="section-heading">
@@ -2944,8 +2955,9 @@ function Dashboard({
               {!isWide && askPanel}
             </section>
 
+            {isWide && <div className="ask-dock">{askPanel}</div>}
+
             <aside className="right-column">
-              {isWide && askPanel}
               {!isMobile && (
                 <ChatPanel user={user} token={token} matchId="community" />
               )}
