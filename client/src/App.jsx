@@ -790,15 +790,131 @@ function ProfileCard({
   );
 }
 
+// Replace with your own wording, and add your social page URLs.
+const FOOTER_INFO = {
+  About:
+    "Krikbuzz Live brings live scores, fan chat, predictions and match questions together.",
+  "Privacy Policy": "Privacy policy to be added.",
+  "Terms & Conditions": "Terms and conditions to be added.",
+  Contact: "Contact details to be added.",
+};
+const SOCIALS = [
+  ["YouTube", "▶", ""],
+  ["X", "𝕏", ""],
+  ["Facebook", "f", ""],
+  ["Instagram", "◎", ""],
+  ["Telegram", "✈", ""],
+];
+
+function BottomRow({ matchId, balls, onHighlights }) {
+  const [info, setInfo] = useState("");
+  const [leaders, setLeaders] = useState([]);
+  useEffect(() => {
+    setLeaders([]);
+    if (!matchId) return undefined;
+    let live = true;
+    const load = () =>
+      API(`/api/matches/${encodeURIComponent(matchId)}/leaderboard`)
+        .then((d) => live && setLeaders(d.leaderboard || []))
+        .catch(() => {});
+    load();
+    const timer = setInterval(load, 30000);
+    return () => {
+      live = false;
+      clearInterval(timer);
+    };
+  }, [matchId]);
+  const recent = balls.slice(-3).reverse();
+  const top = leaders.slice(0, 3);
+  const best = Math.max(1, ...top.map((l) => l.points));
+  return (
+    <>
+      <div className="bottom-row">
+        <section className="panel br-card">
+          <h2>📡 Latest ball-by-ball</h2>
+          {recent.length === 0 && <p>No deliveries yet.</p>}
+          {recent.map((b, i) => (
+            <p key={i}>
+              <b>Over {b.over ?? "—"}</b>{" "}
+              {b.text || (b.runs != null ? `${b.runs} run(s)` : "")}
+            </p>
+          ))}
+        </section>
+        <section className="panel br-card">
+          <h2>🏆 Fan leaderboard</h2>
+          {top.length === 0 && <p>No predictions scored yet.</p>}
+          {top.map((l, i) => (
+            <p className="br-leader" key={l._id}>
+              <b>{i + 1}</b>
+              <span>{l._id}</span>
+              <meter min="0" max={best} value={l.points} />
+              <strong>{l.points} pts</strong>
+            </p>
+          ))}
+        </section>
+        <section className="panel br-card br-ai">
+          <h2>✨ AI match highlights</h2>
+          <p>Key moments, wickets and turning points.</p>
+          <button type="button" disabled={!matchId} onClick={onHighlights}>
+            View highlights →
+          </button>
+        </section>
+      </div>
+      <footer className="end-footer">
+        <b>
+          🏏 KRIKBUZZ <em>LIVE</em>
+        </b>
+        <nav aria-label="Footer">
+          {Object.keys(FOOTER_INFO).map((key) => (
+            <button
+              type="button"
+              key={key}
+              aria-expanded={info === key}
+              onClick={() => setInfo(info === key ? "" : key)}
+            >
+              {key}
+            </button>
+          ))}
+        </nav>
+        <div className="socials">
+          {SOCIALS.map(([name, icon, url]) =>
+            url ? (
+              <a
+                key={name}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={name}
+              >
+                {icon}
+              </a>
+            ) : (
+              <span key={name} title={`${name} link not added yet`}>
+                {icon}
+              </span>
+            ),
+          )}
+        </div>
+        <i>Cricket unites us.</i>
+        {info && <p>{FOOTER_INFO[info]}</p>}
+      </footer>
+    </>
+  );
+}
+
 function TeamLine({ name, short, flag, score, sub }) {
   return (
     <div className="team-line">
       <div className="team-identity">
-        <span className="team-flag">{flag || "🏏"}</span>
+        <span className="team-flag" data-team={name || short || ""}>
+          {flag || "🏏"}
+        </span>
         <span>{name || short || "Team"}</span>
       </div>
       <div className="team-score">
-        <strong>{score || "—"}</strong>
+        <strong>
+          {String(score || "—").replace(/\/(null|undefined)$/, "")}
+        </strong>
         {sub && <small>{sub}</small>}
       </div>
     </div>
@@ -838,7 +954,16 @@ function MatchCard({ match, selected, onClick, isDemo = false }) {
       </div>
       <div className="match-card-team">
         <span>
-          {isDemo ? "🇮🇳" : "🏏"}{" "}
+          <span
+            className="card-flag"
+            data-team={
+              isDemo
+                ? "India"
+                : match.team1?.short_name || match.team1?.name || ""
+            }
+          >
+            🏏
+          </span>{" "}
           {isDemo
             ? "India"
             : displayText(
@@ -846,11 +971,24 @@ function MatchCard({ match, selected, onClick, isDemo = false }) {
                 "Team 1",
               )}
         </span>
-        <b>{isDemo ? "Live feed" : aScore}</b>
+        <b>
+          {isDemo
+            ? "Live feed"
+            : String(aScore).replace(/\/(null|undefined)$/, "")}
+        </b>
       </div>
       <div className="match-card-team">
         <span>
-          {isDemo ? "🇦🇺" : "🏏"}{" "}
+          <span
+            className="card-flag"
+            data-team={
+              isDemo
+                ? "Australia"
+                : match.team2?.short_name || match.team2?.name || ""
+            }
+          >
+            🏏
+          </span>{" "}
           {isDemo
             ? "Australia"
             : displayText(
@@ -858,7 +996,11 @@ function MatchCard({ match, selected, onClick, isDemo = false }) {
                 "Team 2",
               )}
         </span>
-        <b>{isDemo ? "Demo match" : bScore}</b>
+        <b>
+          {isDemo
+            ? "Demo match"
+            : String(bScore).replace(/\/(null|undefined)$/, "")}
+        </b>
       </div>
       <small>
         {isDemo
@@ -2208,18 +2350,27 @@ function Dashboard({
   };
 
   const matchesQuery = (match) =>
-    [match.team1?.name, match.team1?.short_name, match.team2?.name, match.team2?.short_name, match.seriesName]
+    [
+      match.team1?.name,
+      match.team1?.short_name,
+      match.team2?.name,
+      match.team2?.short_name,
+      match.seriesName,
+    ]
       .join(" ")
       .toLowerCase()
       .includes(query.trim().toLowerCase());
   const listedMatches = realLive.filter(
     (match) =>
       matchesQuery(match) &&
-      (matchTab === "all" || isCompletedMatch(match) === (matchTab === "completed")),
+      (matchTab === "all" ||
+        isCompletedMatch(match) === (matchTab === "completed")),
   );
   const goTo = (id, tab) => {
     if (tab) setMatchTab(tab);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   const showMobileScoreboard =
@@ -2292,27 +2443,27 @@ function Dashboard({
 
   const predictionPanel = (
     <PredictionPanel
-                hidden={isMobile && activeView !== "predict"}
-                token={token}
-                liveExternal={liveExternal}
-                onLeaderboard={loadLeaderboard}
-                matchId={selected}
-                matchStatus={
-                  selectedReal
-                    ? matchStatusText(selectedReal)
-                    : matchStatusText(selectedUpcoming)
-                }
-                isUpcoming={Boolean(selectedUpcoming)}
-                username={user.username}
-                notificationsEnabled={notificationsEnabled}
-              />
+      hidden={isMobile && activeView !== "predict"}
+      token={token}
+      liveExternal={liveExternal}
+      onLeaderboard={loadLeaderboard}
+      matchId={selected}
+      matchStatus={
+        selectedReal
+          ? matchStatusText(selectedReal)
+          : matchStatusText(selectedUpcoming)
+      }
+      isUpcoming={Boolean(selectedUpcoming)}
+      username={user.username}
+      notificationsEnabled={notificationsEnabled}
+    />
   );
   const askPanel = (
     <AskMatch
-                hidden={isMobile && activeView !== "ask"}
-                token={token}
-                matchId={selected}
-              />
+      hidden={isMobile && activeView !== "ask"}
+      token={token}
+      matchId={selected}
+    />
   );
 
   return (
@@ -2458,15 +2609,28 @@ function Dashboard({
         <aside className="arena-sidebar">
           <nav aria-label="Main">
             {[
-              ["Home", "live", () => window.scrollTo({ top: 0, behavior: "smooth" })],
+              [
+                "Home",
+                "live",
+                () => window.scrollTo({ top: 0, behavior: "smooth" }),
+              ],
               ["Live matches", "live", () => goTo("match-list-panel", "live")],
               ["Coming up", "calendar", () => goTo("upcoming-panel")],
-              ["Completed", "target", () => goTo("match-list-panel", "completed")],
+              [
+                "Completed",
+                "target",
+                () => goTo("match-list-panel", "completed"),
+              ],
               ["Predict", "target", () => goTo("prediction-panel")],
               ["Ask match", "ask", () => goTo("ask-panel")],
               ["Profile & settings", "ask", () => setSettingsOpen(true)],
             ].map(([label, icon, action], index) => (
-              <button type="button" key={label} className={index === 0 ? "home" : ""} onClick={action}>
+              <button
+                type="button"
+                key={label}
+                className={index === 0 ? "home" : ""}
+                onClick={action}
+              >
                 <UiIcon name={icon} size={18} /> {label}
               </button>
             ))}
@@ -2478,6 +2642,23 @@ function Dashboard({
           </div>
         </aside>
         <main className="page" id="home">
+          <footer className="site-footer">
+            <div className="footer-brand">
+              <span>🏏</span>
+              <b>
+                Krikbuzz <em>Live</em>
+              </b>
+              <small>Every ball. Every fan. One match centre.</small>
+            </div>
+            <div className="footer-links">
+              <button onClick={() => navigate("live")}>Live scores</button>
+              <button onClick={() => navigate("predict")}>
+                Fan predictions
+              </button>
+              <button onClick={() => navigate("ask")}>Ask the match</button>
+            </div>
+            <p>Stay respectful in the stands. Enjoy the game.</p>
+          </footer>
           <div
             className="page-intro"
             hidden={isMobile && activeView !== "live"}
@@ -2527,14 +2708,25 @@ function Dashboard({
                   <span className="count-chip">{realLive.length}</span>
                 </div>
                 <div className="arena-tabs">
-                  {[["live", "Live matches"], ["completed", "Completed"], ["all", "All matches"]].map(([id, label]) => (
-                    <button type="button" key={id} aria-pressed={matchTab === id} onClick={() => setMatchTab(id)}>
+                  {[
+                    ["live", "Live matches"],
+                    ["completed", "Completed"],
+                    ["all", "All matches"],
+                  ].map(([id, label]) => (
+                    <button
+                      type="button"
+                      key={id}
+                      aria-pressed={matchTab === id}
+                      onClick={() => setMatchTab(id)}
+                    >
                       {label}
                     </button>
                   ))}
                 </div>
                 {!!realLive.length && !listedMatches.length && (
-                  <p className="empty-note">No matches fit this tab or search.</p>
+                  <p className="empty-note">
+                    No matches fit this tab or search.
+                  </p>
                 )}
                 {!!listedMatches.length && (
                   <div className="match-list-scroll">
@@ -2590,43 +2782,46 @@ function Dashboard({
                   </div>
                   <span>📅</span>
                 </div>
-                {realUpcoming.filter(matchesQuery).slice(0, 5).map((match) => (
-                  <button
-                    type="button"
-                    className={`upcoming-row ${String(selected) === String(match.id) ? "selected" : ""}`}
-                    key={match.id}
-                    onClick={() => {
-                      setSelected(String(match.id));
-                      setMobileScoreboardMatch("");
-                      setExternalDetails(null);
-                      setExternalScorecard(null);
-                      setSummary(null);
-                    }}
-                  >
-                    <span>
-                      <b>
-                        {displayText(
-                          match.team1?.short_name || match.team1?.name,
-                          "TBC",
-                        )}{" "}
-                        vs{" "}
-                        {displayText(
-                          match.team2?.short_name || match.team2?.name,
-                          "TBC",
-                        )}
-                      </b>
-                      <small>{match.description || match.seriesName}</small>
-                    </span>
-                    <time>
-                      {match.start_time
-                        ? new Date(match.start_time).toLocaleDateString(
-                            "en-IN",
-                            { day: "numeric", month: "short" },
-                          )
-                        : "Soon"}
-                    </time>
-                  </button>
-                ))}
+                {realUpcoming
+                  .filter(matchesQuery)
+                  .slice(0, 5)
+                  .map((match) => (
+                    <button
+                      type="button"
+                      className={`upcoming-row ${String(selected) === String(match.id) ? "selected" : ""}`}
+                      key={match.id}
+                      onClick={() => {
+                        setSelected(String(match.id));
+                        setMobileScoreboardMatch("");
+                        setExternalDetails(null);
+                        setExternalScorecard(null);
+                        setSummary(null);
+                      }}
+                    >
+                      <span>
+                        <b>
+                          {displayText(
+                            match.team1?.short_name || match.team1?.name,
+                            "TBC",
+                          )}{" "}
+                          vs{" "}
+                          {displayText(
+                            match.team2?.short_name || match.team2?.name,
+                            "TBC",
+                          )}
+                        </b>
+                        <small>{match.description || match.seriesName}</small>
+                      </span>
+                      <time>
+                        {match.start_time
+                          ? new Date(match.start_time).toLocaleDateString(
+                              "en-IN",
+                              { day: "numeric", month: "short" },
+                            )
+                          : "Soon"}
+                      </time>
+                    </button>
+                  ))}
                 {!realUpcoming.length && (
                   <p className="empty-note">
                     Upcoming fixtures will appear here when available.
@@ -2673,295 +2868,6 @@ function Dashboard({
                       : "Select a match to see its live details and fan challenge."}
                 </p>
               </section>
-            </aside>
-
-            <section className="middle-column">
-              <article
-                className="panel scoreboard-panel"
-                id="scoreboard-panel"
-                hidden={isMobile && !showMobileScoreboard}
-              >
-                <div className="scoreboard-top">
-                  <div>
-                    <p className="eyebrow">{stateLabel}</p>
-                    <span className="match-state">
-                      <i />{" "}
-                      {selectedUpcoming
-                        ? "UPCOMING"
-                        : selectedReal?.state ||
-                          (selected ? "LIVE" : "WAITING")}
-                    </span>
-                  </div>
-                  <div className="score-actions">
-                    {!selectedUpcoming && (
-                      <button
-                        className="summary-btn"
-                        onClick={loadSummary}
-                        disabled={!selectedReal}
-                      >
-                        Innings highlights
-                      </button>
-                    )}
-                  </div>
-                </div>
-                {!selected ? (
-                  <div className="loading-block">
-                    Waiting for a live or upcoming match…
-                  </div>
-                ) : selectedUpcoming ? (
-                  <div className="upcoming-selected-state">
-                    <span className="upcoming-state-chip">
-                      📅 UPCOMING FIXTURE
-                    </span>
-                    <h2>
-                      {selectedUpcoming.team1?.name ||
-                        selectedUpcoming.team1?.short_name ||
-                        "Team 1"}{" "}
-                      vs{" "}
-                      {displayText(
-                        selectedUpcoming.team2?.name ||
-                          selectedUpcoming.team2?.short_name,
-                        "Team 2",
-                      )}
-                    </h2>
-                    <p>
-                      {selectedUpcoming.description || "Scheduled match"} ·{" "}
-                      {selectedUpcoming.seriesName || "Cricket fixture"}
-                    </p>
-                    <p>
-                      First-over fan predictions are open before the match
-                      starts. Scorecard and commentary will appear when play
-                      begins.
-                    </p>
-                  </div>
-                ) : !externalDetails ? (
-                  <div className="loading-block">
-                    Loading the selected live match score…
-                  </div>
-                ) : (
-                  <>
-                    <div className="scoreboard-main">
-                      <div className="batting-team">
-                        <span className="team-crest" aria-hidden="true">{String(scoreName || "?").slice(0, 3).toUpperCase()}</span>
-                        <div className="team-title">🏏 {scoreName}</div>
-                        <div className="score-number">
-                          {displayRuns ?? "—"}/{displayWickets ?? "—"}
-                        </div>
-                        <small>{displayOvers ?? "0.0"} overs</small>
-                      </div>
-                      <div className="commentary-box">
-                        <h3>Ball-by-ball commentary</h3>
-                        {externalDetails?.recent_balls
-                          ?.filter((item) => item?.text)
-                          .slice(0, 2)
-                          .map((item, index) => (
-                            <div
-                              className="commentary-line"
-                              key={`${item.over}-${index}`}
-                            >
-                              <b>{item.over ?? "LIVE"}</b>
-                              <span>{item.text}</span>
-                            </div>
-                          ))}
-                        {!externalDetails?.recent_balls?.length && (
-                          <div className="commentary-line">
-                            <b>LIVE</b>
-                            <span>{commentary}</span>
-                          </div>
-                        )}
-                      </div>
-                      <div className="bowling-team">
-                        <span className="team-crest" aria-hidden="true">{String(opponentName || "?").slice(0, 3).toUpperCase()}</span>
-                        <div className="team-title">🏏 {opponentName}</div>
-                        <div className="opponent-score">
-                          {realOtherInnings
-                            ? `${realOtherInnings.runs}/${realOtherInnings.wickets}`
-                            : "Yet to bat"}
-                        </div>
-                        <small>
-                          {realOtherInnings
-                            ? `${realOtherInnings.overs} overs`
-                            : ""}
-                        </small>
-                      </div>
-                    </div>
-                    <div className="chase-note">
-                      {displayText(
-                        selectedReal?.status || liveExternal?.status,
-                        "Live match details",
-                      )}
-                    </div>
-                    <div className="crease-panel">
-                      <div className="crease-title">🏏 At the crease</div>
-                      {currentBatters.length ? (
-                        currentBatters.map((player) => (
-                          <div
-                            className="crease-player"
-                            key={player.id || player.name}
-                          >
-                            <b>{player.name}</b>
-                            <span>
-                              {player.runs ?? 0} runs · {player.balls ?? 0}{" "}
-                              balls
-                            </span>
-                            <small>
-                              {player.strike_rate != null
-                                ? `SR ${player.strike_rate}`
-                                : "Batter"}
-                            </small>
-                          </div>
-                        ))
-                      ) : (
-                        <p>
-                          Current batter details are not available from the live
-                          feed yet.
-                        </p>
-                      )}
-                    </div>
-                    <div className="stats-grid">
-                      <div>
-                        <b>{currentRate || "—"}</b>
-                        <small>Run rate</small>
-                      </div>
-                      <div>
-                        <b>{liveExternal?.required_run_rate ?? "—"}</b>
-                        <small>Required rate</small>
-                      </div>
-                      <div>
-                        <b>{liveExternal?.partnership?.runs ?? "—"}</b>
-                        <small>Partnership</small>
-                      </div>
-                      <div>
-                        <b>{liveExternal?.target ?? "—"}</b>
-                        <small>Target</small>
-                      </div>
-                    </div>
-                    <div className="match-tabs" role="group" aria-label="Match view">
-                      {[["balls", "Ball-by-ball"], ["stats", "Stats"]].map(([key, label], i) => (
-                        <button type="button" key={key} aria-pressed={i === 0}
-                          onClick={({ currentTarget: b }) => {
-                            b.closest(".scoreboard-panel").dataset.tab = key;
-                            [...b.parentElement.children].forEach((el) => el.setAttribute("aria-pressed", el === b));
-                          }}>{label}</button>
-                      ))}
-                    </div>
-                    <div className="recent-section all-balls-section">
-                      <div className="section-heading">
-                        <div>
-                          <h3>All balls · Ball-by-ball</h3>
-                          <small className="all-balls-count">
-                            {allMatchBalls.length
-                              ? `${allMatchBalls.length} deliveries across ${new Set(allMatchBalls.map((item) => item.innings_id)).size} innings`
-                              : "Complete match delivery feed"}
-                          </small>
-                        </div>
-                        <span className="feed-status">
-                          {allBallsLoading ? "Updating…" : "Full innings feed"}
-                        </span>
-                      </div>
-                      {allBallsError && (
-                        <p className="all-balls-error">{allBallsError}</p>
-                      )}
-                      {!allMatchBalls.length && allBallsLoading && (
-                        <p className="recent-label">
-                          Loading every delivery from the score service…
-                        </p>
-                      )}
-                      {!allMatchBalls.length &&
-                        !allBallsLoading &&
-                        !allBallsError && (
-                          <p className="recent-label">
-                            Full ball-by-ball details are not available for this
-                            match yet.
-                          </p>
-                        )}
-                      {!!allMatchBalls.length && (
-                        <div className="all-balls-list">
-                          {allMatchBalls.map((entry, index) => {
-                            const eventText = (entry.events || [])
-                              .map((event) =>
-                                typeof event === "string"
-                                  ? event
-                                  : event?.name || event?.event || "",
-                              )
-                              .filter(Boolean)
-                              .join(" · ");
-                            const isWicket = /wicket|out|dismiss/i.test(
-                              `${eventText} ${entry.text || ""}`,
-                            );
-                            const runs = entry.runs ?? entry.legal_runs;
-                            const badge = isWicket
-                              ? "W"
-                              : runs === 4
-                                ? "4"
-                                : runs === 6
-                                  ? "6"
-                                  : runs != null
-                                    ? String(runs)
-                                    : "•";
-                            return (
-                              <article
-                                className="all-ball-row"
-                                key={`${entry.innings_id}-${entry.over}-${entry.ball_number}-${index}`}
-                              >
-                                <span
-                                  className={`all-ball-badge ${isWicket ? "wicket" : runs === 4 || runs === 6 ? "boundary" : ""}`}
-                                >
-                                  {badge}
-                                </span>
-                                <div className="all-ball-copy">
-                                  <div className="all-ball-meta">
-                                    <b>Arjun</b>
-                                    <span>
-                                      Over {entry.over ?? "—"}
-                                      {entry.ball_number
-                                        ? ` · Ball ${entry.ball_number}`
-                                        : ""}
-                                    </span>
-                                    {entry.batter?.name && (
-                                      <span>{entry.batter.name}</span>
-                                    )}
-                                  </div>
-                                  <p>
-                                    {entry.text ||
-                                      eventText ||
-                                      "Delivery recorded"}
-                                  </p>
-                                </div>
-                              </article>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  </>
-                )}
-              </article>
-              {summary && (
-                <section className="panel summary-panel" hidden={isMobile}>
-                  <div className="section-heading">
-                    <h2>Innings summary</h2>
-                    <button onClick={() => setSummary(null)}>Close</button>
-                  </div>
-                  <p>{summary.summary}</p>
-                  <ul>
-                    {summary.highlights?.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-              {!isWide && predictionPanel}
-              {!isWide && askPanel}
-            </section>
-
-            {isWide && <div className="ask-dock">{askPanel}</div>}
-
-            <aside className="right-column">
-              {!isMobile && (
-                <ChatPanel user={user} token={token} matchId="community" />
-              )}
-              {isWide && predictionPanel}
               <section
                 className="panel desktop-match-insights"
                 aria-live="polite"
@@ -3091,24 +2997,337 @@ function Dashboard({
                 )}
               </section>
             </aside>
+
+            <section className="middle-column">
+              <article
+                className="panel scoreboard-panel"
+                id="scoreboard-panel"
+                hidden={isMobile && !showMobileScoreboard}
+              >
+                <div className="scoreboard-top">
+                  <div>
+                    <p className="eyebrow">{stateLabel}</p>
+                    <span className="match-state">
+                      <i />{" "}
+                      {selectedUpcoming
+                        ? "UPCOMING"
+                        : selectedReal?.state ||
+                          (selected ? "LIVE" : "WAITING")}
+                    </span>
+                  </div>
+                  <div className="score-actions">
+                    {!selectedUpcoming && (
+                      <button
+                        className="summary-btn"
+                        onClick={loadSummary}
+                        disabled={!selectedReal}
+                      >
+                        Innings highlights
+                      </button>
+                    )}
+                  </div>
+                </div>
+                {!selected ? (
+                  <div className="loading-block">
+                    Waiting for a live or upcoming match…
+                  </div>
+                ) : selectedUpcoming ? (
+                  <div className="upcoming-selected-state">
+                    <span className="upcoming-state-chip">
+                      📅 UPCOMING FIXTURE
+                    </span>
+                    <h2>
+                      {selectedUpcoming.team1?.name ||
+                        selectedUpcoming.team1?.short_name ||
+                        "Team 1"}{" "}
+                      vs{" "}
+                      {displayText(
+                        selectedUpcoming.team2?.name ||
+                          selectedUpcoming.team2?.short_name,
+                        "Team 2",
+                      )}
+                    </h2>
+                    <p>
+                      {selectedUpcoming.description || "Scheduled match"} ·{" "}
+                      {selectedUpcoming.seriesName || "Cricket fixture"}
+                    </p>
+                    <p>
+                      First-over fan predictions are open before the match
+                      starts. Scorecard and commentary will appear when play
+                      begins.
+                    </p>
+                  </div>
+                ) : !externalDetails ? (
+                  <div className="loading-block">
+                    Loading the selected live match score…
+                  </div>
+                ) : (
+                  <>
+                    <div className="scoreboard-main">
+                      <div className="batting-team">
+                        <span
+                          className="team-crest"
+                          data-team={String(scoreName || "")}
+                          aria-hidden="true"
+                        >
+                          {String(scoreName || "?")
+                            .slice(0, 3)
+                            .toUpperCase()}
+                        </span>
+                        <div className="team-title">🏏 {scoreName}</div>
+                        <div className="score-number">
+                          {displayRuns ?? "—"}/{displayWickets ?? "—"}
+                        </div>
+                        <small>{displayOvers ?? "0.0"} overs</small>
+                      </div>
+                      <div className="commentary-box">
+                        <h3>Ball-by-ball commentary</h3>
+                        {externalDetails?.recent_balls
+                          ?.filter((item) => item?.text)
+                          .slice(0, 2)
+                          .map((item, index) => (
+                            <div
+                              className="commentary-line"
+                              key={`${item.over}-${index}`}
+                            >
+                              <b>{item.over ?? "LIVE"}</b>
+                              <span>{item.text}</span>
+                            </div>
+                          ))}
+                        {!externalDetails?.recent_balls?.length && (
+                          <div className="commentary-line">
+                            <b>LIVE</b>
+                            <span>{commentary}</span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="bowling-team">
+                        <span
+                          className="team-crest"
+                          data-team={String(opponentName || "")}
+                          aria-hidden="true"
+                        >
+                          {String(opponentName || "?")
+                            .slice(0, 3)
+                            .toUpperCase()}
+                        </span>
+                        <div className="team-title">🏏 {opponentName}</div>
+                        <div className="opponent-score">
+                          {realOtherInnings
+                            ? `${realOtherInnings.runs}/${realOtherInnings.wickets}`
+                            : "Yet to bat"}
+                        </div>
+                        <small>
+                          {realOtherInnings
+                            ? `${realOtherInnings.overs} overs`
+                            : ""}
+                        </small>
+                      </div>
+                    </div>
+                    <div className="chase-note">
+                      {displayText(
+                        selectedReal?.status || liveExternal?.status,
+                        "Live match details",
+                      )}
+                    </div>
+                    <div className="crease-panel">
+                      <div className="crease-title">🏏 At the crease</div>
+                      {currentBatters.length ? (
+                        currentBatters.map((player) => (
+                          <div
+                            className="crease-player"
+                            key={player.id || player.name}
+                          >
+                            <b>{player.name}</b>
+                            <span>
+                              {player.runs ?? 0} runs · {player.balls ?? 0}{" "}
+                              balls
+                            </span>
+                            <small>
+                              {player.strike_rate != null
+                                ? `SR ${player.strike_rate}`
+                                : "Batter"}
+                            </small>
+                          </div>
+                        ))
+                      ) : (
+                        <p>
+                          Current batter details are not available from the live
+                          feed yet.
+                        </p>
+                      )}
+                    </div>
+                    <div className="stats-grid">
+                      <div>
+                        <b>{currentRate || "—"}</b>
+                        <small>Run rate</small>
+                      </div>
+                      <div>
+                        <b>{liveExternal?.required_run_rate ?? "—"}</b>
+                        <small>Required rate</small>
+                      </div>
+                      <div>
+                        <b>{liveExternal?.partnership?.runs ?? "—"}</b>
+                        <small>Partnership</small>
+                      </div>
+                      <div>
+                        <b>{liveExternal?.target ?? "—"}</b>
+                        <small>Target</small>
+                      </div>
+                    </div>
+                    <div
+                      className="match-tabs"
+                      role="group"
+                      aria-label="Match view"
+                    >
+                      {[
+                        ["balls", "Ball-by-ball"],
+                        ["stats", "Stats"],
+                      ].map(([key, label], i) => (
+                        <button
+                          type="button"
+                          key={key}
+                          aria-pressed={i === 0}
+                          onClick={({ currentTarget: b }) => {
+                            b.closest(".scoreboard-panel").dataset.tab = key;
+                            [...b.parentElement.children].forEach((el) =>
+                              el.setAttribute("aria-pressed", el === b),
+                            );
+                          }}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="recent-section all-balls-section">
+                      <div className="section-heading">
+                        <div>
+                          <h3>All balls · Ball-by-ball</h3>
+                          <small className="all-balls-count">
+                            {allMatchBalls.length
+                              ? `${allMatchBalls.length} deliveries across ${new Set(allMatchBalls.map((item) => item.innings_id)).size} innings`
+                              : "Complete match delivery feed"}
+                          </small>
+                        </div>
+                        <span className="feed-status">
+                          {allBallsLoading ? "Updating…" : "Full innings feed"}
+                        </span>
+                      </div>
+                      {allBallsError && (
+                        <p className="all-balls-error">{allBallsError}</p>
+                      )}
+                      {!allMatchBalls.length && allBallsLoading && (
+                        <p className="recent-label">
+                          Loading every delivery from the score service…
+                        </p>
+                      )}
+                      {!allMatchBalls.length &&
+                        !allBallsLoading &&
+                        !allBallsError && (
+                          <p className="recent-label">
+                            Full ball-by-ball details are not available for this
+                            match yet.
+                          </p>
+                        )}
+                      {!!allMatchBalls.length && (
+                        <div className="all-balls-list">
+                          {allMatchBalls.map((entry, index) => {
+                            const eventText = (entry.events || [])
+                              .map((event) =>
+                                typeof event === "string"
+                                  ? event
+                                  : event?.name || event?.event || "",
+                              )
+                              .filter(Boolean)
+                              .join(" · ");
+                            const isWicket = /wicket|out|dismiss/i.test(
+                              `${eventText} ${entry.text || ""}`,
+                            );
+                            const runs = entry.runs ?? entry.legal_runs;
+                            const badge = isWicket
+                              ? "W"
+                              : runs === 4
+                                ? "4"
+                                : runs === 6
+                                  ? "6"
+                                  : runs != null
+                                    ? String(runs)
+                                    : "•";
+                            return (
+                              <article
+                                className="all-ball-row"
+                                key={`${entry.innings_id}-${entry.over}-${entry.ball_number}-${index}`}
+                              >
+                                <span
+                                  className={`all-ball-badge ${isWicket ? "wicket" : runs === 4 || runs === 6 ? "boundary" : ""}`}
+                                >
+                                  {badge}
+                                </span>
+                                <div className="all-ball-copy">
+                                  <div className="all-ball-meta">
+                                    <b>Arjun</b>
+                                    <span>
+                                      Over {entry.over ?? "—"}
+                                      {entry.ball_number
+                                        ? ` · Ball ${entry.ball_number}`
+                                        : ""}
+                                    </span>
+                                    {entry.batter?.name && (
+                                      <span>{entry.batter.name}</span>
+                                    )}
+                                  </div>
+                                  <p>
+                                    {entry.text ||
+                                      eventText ||
+                                      "Delivery recorded"}
+                                  </p>
+                                </div>
+                              </article>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  </>
+                )}
+              </article>
+              {summary && (
+                <section className="panel summary-panel" hidden={isMobile}>
+                  <div className="section-heading">
+                    <h2>Innings summary</h2>
+                    <button onClick={() => setSummary(null)}>Close</button>
+                  </div>
+                  <p>{summary.summary}</p>
+                  <ul>
+                    {summary.highlights?.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {!isWide && predictionPanel}
+              {!isWide && askPanel}
+            </section>
+
+            {isWide && <div className="ask-dock">{askPanel}</div>}
+
+            <aside className="right-column">
+              {!isMobile && (
+                <ChatPanel user={user} token={token} matchId="community" />
+              )}
+              {isWide && predictionPanel}
+            </aside>
           </div>
-          <footer className="site-footer">
-            <div className="footer-brand">
-              <span>🏏</span>
-              <b>
-                Krikbuzz <em>Live</em>
-              </b>
-              <small>Every ball. Every fan. One match centre.</small>
-            </div>
-            <div className="footer-links">
-              <button onClick={() => navigate("live")}>Live scores</button>
-              <button onClick={() => navigate("predict")}>
-                Fan predictions
-              </button>
-              <button onClick={() => navigate("ask")}>Ask the match</button>
-            </div>
-            <p>Stay respectful in the stands. Enjoy the game.</p>
-          </footer>
+          <BottomRow
+            matchId={selected}
+            balls={allMatchBalls}
+            onHighlights={() => {
+              loadSummary();
+              document
+                .querySelector(".scoreboard-panel")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
         </main>
         {!chatOpen && (
           <button

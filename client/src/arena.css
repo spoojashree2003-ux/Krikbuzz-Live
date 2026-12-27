@@ -24,48 +24,46 @@
 }
 
 body[data-krikbuzz-theme="dark"],
-.app-shell[data-theme="dark"],
-.app-shell[data-theme="dark"] .page {
+.app-shell[data-theme],
+.app-shell[data-theme] .page {
   background: #020b26;
   color: #eaf1ff;
 }
-.app-shell[data-theme="dark"] .topbar {
+.app-shell[data-theme] .topbar {
   background: #04102f;
   border-color: #16306b;
 }
-.app-shell[data-theme="dark"] .brand {
+.app-shell[data-theme] .brand {
   text-transform: uppercase;
   font-weight: 800;
   color: #fff;
 }
-.app-shell[data-theme="dark"] .brand em {
+.app-shell[data-theme] .brand em {
   color: #1684ff;
   font-style: normal;
 }
-.app-shell[data-theme="dark"] .panel {
+.app-shell[data-theme] .panel {
   background: linear-gradient(160deg, #0a1b48, #07143a);
   border: 1px solid #1b3575;
   border-radius: 14px;
 }
-.app-shell[data-theme="dark"] .eyebrow {
+.app-shell[data-theme] .eyebrow {
   display: none;
 }
-.app-shell[data-theme="dark"]
-  :is(.match-card, .upcoming-row, .match-day-stats > div) {
+.app-shell[data-theme] :is(.match-card, .upcoming-row, .match-day-stats > div) {
   background: #0b1d4d;
   border-color: #1b3575;
 }
-.app-shell[data-theme="dark"]
-  :is(.match-card.selected, .upcoming-row.selected) {
+.app-shell[data-theme] :is(.match-card.selected, .upcoming-row.selected) {
   border-color: #1684ff;
   box-shadow: inset 3px 0 #1684ff;
 }
-.app-shell[data-theme="dark"] :is(input, textarea, select) {
+.app-shell[data-theme] :is(input, textarea, select) {
   background: #0b1b49;
   border: 1px solid #28468f;
   color: #fff;
 }
-.app-shell[data-theme="dark"]
+.app-shell[data-theme]
   :is(
     .ask-form button,
     .chat-panel form button,
@@ -76,49 +74,49 @@ body[data-krikbuzz-theme="dark"],
   border-color: #0a6cff;
   color: #fff;
 }
-.app-shell[data-theme="dark"] .live-dot:not(.result):not(.upcoming) {
+.app-shell[data-theme] .live-dot:not(.result):not(.upcoming) {
   background: #e11d3f;
   color: #fff;
   border-radius: 999px;
   padding: 3px 9px;
 }
-.app-shell[data-theme="dark"] .live-dot.upcoming {
+.app-shell[data-theme] .live-dot.upcoming {
   color: #4ea1ff;
 }
-.app-shell[data-theme="dark"] .prediction-panel {
+.app-shell[data-theme] .prediction-panel {
   background: linear-gradient(150deg, #1b1366, #3a0d73);
   border-color: #6330c9;
 }
-.app-shell[data-theme="dark"] .prediction-options button.selected {
+.app-shell[data-theme] .prediction-options button.selected {
   background: #0a5bd6;
   color: #fff;
 }
 
 /* Stadium-lights hero. Add client/public/hero.webp to show your own player art. */
-.app-shell[data-theme="dark"] .scoreboard-panel {
+.app-shell[data-theme] .scoreboard-panel {
   background:
     url("/hero.webp") right bottom / auto 100% no-repeat,
     radial-gradient(ellipse at 82% 0, #5aa9ff99, transparent 42%),
     linear-gradient(180deg, #06163f 45%, #0b4a3a);
 }
-.app-shell[data-theme="dark"] .scoreboard-main {
+.app-shell[data-theme] .scoreboard-main {
   background: transparent;
   border: 0;
   color: #fff;
 }
-.app-shell[data-theme="dark"] .score-number {
+.app-shell[data-theme] .score-number {
   font-size: clamp(2.4rem, 4vw, 3.4rem);
   font-weight: 800;
   color: #fff;
 }
-.app-shell[data-theme="dark"] .chase-note {
+.app-shell[data-theme] .chase-note {
   background: transparent;
   color: #ffd21e;
   font-weight: 700;
   text-align: center;
   font-size: 1.05rem;
 }
-.app-shell[data-theme="dark"] .commentary-line {
+.app-shell[data-theme] .commentary-line {
   background: #020b26aa;
 }
 
@@ -230,18 +228,18 @@ body[data-krikbuzz-theme="dark"],
 .match-tabs {
   display: none;
 }
-.app-shell[data-theme="dark"] .panel {
+.app-shell[data-theme] .panel {
   border-color: #1d55c9;
   box-shadow: 0 0 14px #0a6cff30;
 }
-.app-shell[data-theme="dark"] .scoreboard-main {
+.app-shell[data-theme] .scoreboard-main {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 14px;
   text-align: center;
 }
-.app-shell[data-theme="dark"] .scoreboard-main::before {
+.app-shell[data-theme] .scoreboard-main::before {
   content: "VS";
   grid-column: 2;
   grid-row: 1;
@@ -249,18 +247,18 @@ body[data-krikbuzz-theme="dark"],
   padding: 22px 10px;
   border-inline: 1px solid #2b63d6;
 }
-.app-shell[data-theme="dark"] .batting-team {
+.app-shell[data-theme] .batting-team {
   grid-column: 1;
   grid-row: 1;
 }
-.app-shell[data-theme="dark"] .bowling-team {
+.app-shell[data-theme] .bowling-team {
   grid-column: 3;
   grid-row: 1;
 }
-.app-shell[data-theme="dark"] .commentary-box {
+.app-shell[data-theme] .commentary-box {
   display: none;
 }
-.app-shell[data-theme="dark"] .team-crest {
+.app-shell[data-theme] .team-crest {
   display: grid;
   place-items: center;
   width: 76px;
@@ -271,11 +269,11 @@ body[data-krikbuzz-theme="dark"],
   background: radial-gradient(circle, #1684ff, #06163f);
   font-weight: 800;
 }
-.app-shell[data-theme="dark"] .opponent-score {
+.app-shell[data-theme] .opponent-score {
   font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: 800;
 }
-.app-shell[data-theme="dark"] .chase-note {
+.app-shell[data-theme] .chase-note {
   width: fit-content;
   margin: 12px auto;
   padding: 8px 26px;
@@ -284,12 +282,12 @@ body[data-krikbuzz-theme="dark"],
   background: #06235f;
   color: #fff;
 }
-.app-shell[data-theme="dark"] .match-tabs {
+.app-shell[data-theme] .match-tabs {
   display: flex;
   gap: 8px;
   margin: 14px 0;
 }
-.app-shell[data-theme="dark"] .match-tabs button {
+.app-shell[data-theme] .match-tabs button {
   padding: 10px 22px;
   border-radius: 10px;
   border: 1px solid #24458f;
@@ -298,45 +296,43 @@ body[data-krikbuzz-theme="dark"],
   font: inherit;
   cursor: pointer;
 }
-.app-shell[data-theme="dark"] .match-tabs button[aria-pressed="true"] {
+.app-shell[data-theme] .match-tabs button[aria-pressed="true"] {
   background: #0a6cff;
   border-color: #4ea1ff;
 }
-.app-shell[data-theme="dark"]
+.app-shell[data-theme]
   .scoreboard-panel:not([data-tab="stats"])
   :is(.crease-panel, .stats-grid),
-.app-shell[data-theme="dark"]
-  .scoreboard-panel[data-tab="stats"]
-  .all-balls-section {
+.app-shell[data-theme] .scoreboard-panel[data-tab="stats"] .all-balls-section {
   display: none;
 }
-.app-shell[data-theme="dark"] .all-ball-row {
+.app-shell[data-theme] .all-ball-row {
   border: 0;
   border-bottom: 1px solid #16306b;
   background: transparent;
 }
-.app-shell[data-theme="dark"] .all-ball-badge {
+.app-shell[data-theme] .all-ball-badge {
   border-radius: 50%;
   background: #cfe0ff;
   color: #04102f;
 }
-.app-shell[data-theme="dark"] .all-ball-badge.boundary {
+.app-shell[data-theme] .all-ball-badge.boundary {
   background: #16d9f5;
 }
-.app-shell[data-theme="dark"] .all-ball-badge.wicket {
+.app-shell[data-theme] .all-ball-badge.wicket {
   background: #f01223;
   color: #fff;
 }
 
 /* Ask the Match dock */
-.app-shell[data-theme="dark"] .ask-dock .ask-panel {
+.app-shell[data-theme] .ask-dock .ask-panel {
   position: relative;
   padding: 20px 24px 20px 150px;
   min-height: 190px;
   border: 2px solid #1684ff;
   box-shadow: 0 0 24px #1684ff66;
 }
-.app-shell[data-theme="dark"] .ask-dock .ask-panel::before {
+.app-shell[data-theme] .ask-dock .ask-panel::before {
   content: "🤖";
   position: absolute;
   left: 26px;
@@ -344,22 +340,22 @@ body[data-krikbuzz-theme="dark"],
   font-size: 92px;
   filter: drop-shadow(0 0 14px #1684ff);
 }
-.app-shell[data-theme="dark"] .ask-dock .ai-chip {
+.app-shell[data-theme] .ask-dock .ai-chip {
   background: #4b25c9;
   color: #fff;
 }
-.app-shell[data-theme="dark"] .ask-dock .ask-form {
+.app-shell[data-theme] .ask-dock .ask-form {
   display: flex;
   gap: 10px;
   align-items: center;
 }
-.app-shell[data-theme="dark"] .ask-dock .ask-form input {
+.app-shell[data-theme] .ask-dock .ask-form input {
   flex: 1;
   min-width: 0;
   padding: 16px 20px;
   border-radius: 999px;
 }
-.app-shell[data-theme="dark"] .ask-dock .voice-btn {
+.app-shell[data-theme] .ask-dock .voice-btn {
   flex: none;
   width: 76px;
   height: 76px;
@@ -372,7 +368,7 @@ body[data-krikbuzz-theme="dark"],
     0 0 0 8px #1684ff33,
     0 0 28px #1684ff;
 }
-.app-shell[data-theme="dark"] .ask-dock .voice-btn.recording {
+.app-shell[data-theme] .ask-dock .voice-btn.recording {
   background: #e11d3f;
 }
 
@@ -398,12 +394,12 @@ body[data-krikbuzz-theme="dark"],
 }
 
 /* Mockup artwork and sample match */
-.app-shell[data-theme="dark"] .scoreboard-panel {
+.app-shell[data-theme] .scoreboard-panel {
   background:
     linear-gradient(#06163faa, #06163fcc),
     url("/stadium.jpg") top center / cover;
 }
-.app-shell[data-theme="dark"] .ask-dock .ask-panel::before {
+.app-shell[data-theme] .ask-dock .ask-panel::before {
   content: "";
   width: 120px;
   height: 140px;
@@ -412,21 +408,21 @@ body[data-krikbuzz-theme="dark"],
   background: url("/robot.png") center / contain no-repeat;
   filter: none;
 }
-.app-shell[data-theme="dark"] .topbar {
+.app-shell[data-theme] .topbar {
   background: #04102f;
 }
-.app-shell[data-theme="dark"] .arena-promo {
+.app-shell[data-theme] .arena-promo {
   background:
     url("/trophy.png") center 8px / 70px no-repeat,
     #07143a;
   padding-top: 110px;
 }
-.app-shell[data-theme="dark"] .right-column [class*="chat"]:not(button) {
+.app-shell[data-theme] .right-column [class*="chat"]:not(button) {
   background-color: #07143a;
   background-image: none;
   color: #eaf1ff;
 }
-.app-shell[data-theme="dark"]
+.app-shell[data-theme]
   .right-column
   [class*="chat"]
   :is(p, span, b, small, strong) {
@@ -496,5 +492,1809 @@ body[data-krikbuzz-theme="dark"],
     grid-row: 1 !important;
     height: 560px;
     overflow-y: auto;
+  }
+}
+
+/* Login and signup: navy stadium theme */
+.auth-shell {
+  background:
+    linear-gradient(#020b26cc, #020b26ee),
+    url("/stadium.jpg") center / cover !important;
+}
+.auth-shell .auth-card {
+  background: #07143a !important;
+  border: 1px solid #1684ff !important;
+  box-shadow: 0 0 40px #1684ff55 !important;
+}
+.auth-shell .auth-visual {
+  background:
+    linear-gradient(#06163f99, #020b26dd),
+    url("/stadium.jpg") center / cover !important;
+  color: #fff;
+}
+.auth-shell .auth-form-pane {
+  background: #07143a !important;
+  color: #eaf1ff;
+}
+.auth-shell
+  .auth-form-pane
+  :is(h1, h2, h3, .auth-brand, .auth-field, .auth-field > span) {
+  color: #fff !important;
+}
+.auth-shell
+  .auth-form-pane
+  :is(.auth-subtitle, .auth-switch, .auth-footnote, .auth-secure-note) {
+  color: #a9bce8 !important;
+}
+.auth-shell .auth-field input {
+  background: #0b1b49 !important;
+  border: 1px solid #28468f !important;
+  color: #fff !important;
+}
+.auth-shell .auth-field input:focus {
+  border-color: #35bfff !important;
+  box-shadow: 0 0 0 3px #1684ff55;
+}
+.auth-shell .auth-tabs {
+  background: #020b26 !important;
+  border-color: #24458f !important;
+}
+.auth-shell .auth-tabs button {
+  color: #a9bce8 !important;
+}
+.auth-shell .auth-tabs button.active {
+  background: #0a6cff !important;
+  color: #fff !important;
+}
+.auth-shell .auth-submit {
+  background: #0a6cff !important;
+  box-shadow: 0 0 22px #1684ff88 !important;
+}
+.auth-shell .auth-switch button {
+  color: #4ea1ff !important;
+}
+.auth-shell .auth-bottom-note {
+  color: #a9bce8 !important;
+}
+
+/* Login layout from the design picture */
+@media (min-width: 900px) {
+  .auth-shell {
+    padding: 0 !important;
+    min-height: 100vh;
+  }
+  .auth-shell .auth-card {
+    display: grid !important;
+    grid-template-columns: 52% 48% !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #021040 !important;
+  }
+  .auth-shell .auth-visual {
+    grid-column: 1 !important;
+    grid-row: 1;
+    transform: none !important;
+    width: auto !important;
+    position: relative !important;
+    inset: auto !important;
+    background: url("/login-art.jpg") left center / cover !important;
+  }
+  .auth-shell .auth-visual > * {
+    display: none !important;
+  }
+  .auth-shell .auth-form-pane {
+    grid-column: 2 !important;
+    grid-row: 1;
+    transform: none !important;
+    width: auto !important;
+    position: relative !important;
+    inset: auto !important;
+    align-self: center;
+    justify-self: center;
+    box-sizing: border-box;
+    max-width: 560px;
+    margin: 24px;
+    padding: 32px 40px !important;
+    border: 2px solid #1684ff;
+    border-radius: 28px;
+    box-shadow: 0 0 30px #1684ff99;
+    text-align: center;
+  }
+  .auth-shell .auth-field,
+  .auth-shell .auth-secure-note {
+    text-align: left;
+  }
+  .auth-shell .auth-curtain,
+  .auth-shell + .auth-bottom-note,
+  .auth-shell .auth-bottom-note {
+    display: none !important;
+  }
+}
+.auth-shell .auth-field input {
+  min-height: 56px;
+  border-radius: 12px !important;
+}
+.auth-shell .auth-tabs button {
+  min-height: 58px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+}
+.auth-shell .auth-submit {
+  min-height: 60px;
+  border-radius: 12px;
+  justify-content: center;
+  font-size: 1.15rem;
+  background: linear-gradient(90deg, #12b5ff, #0647ff) !important;
+}
+
+/* Fit the whole login artwork on screen */
+@media (min-width: 900px) {
+  .auth-shell {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0 !important;
+    overflow: auto;
+    box-sizing: border-box;
+  }
+  .auth-shell .auth-card {
+    grid-template-columns: min(55vw, 92.2vh) 1fr !important;
+    grid-template-rows: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  .auth-shell .auth-visual {
+    clip-path: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    background: #021040 url("/login-art.jpg") center / contain no-repeat !important;
+  }
+  .auth-shell .auth-visual::before,
+  .auth-shell .auth-visual::after,
+  .auth-shell .auth-card::before,
+  .auth-shell .auth-card::after {
+    display: none !important;
+  }
+  .auth-shell .auth-form-pane {
+    max-height: calc(100% - 32px);
+    overflow-y: auto;
+    margin: 16px;
+  }
+}
+
+/* Mockup proportions: 12.4% sidebar, 24% right rail, Ask dock under sidebar */
+@media (min-width: 1181px) {
+  .app-shell[data-theme] {
+    position: relative;
+  }
+  .app-shell[data-theme] .topbar {
+    height: 80px;
+    box-sizing: border-box;
+    max-width: none;
+    border: 0;
+  }
+  .app-shell[data-theme] .arena-search {
+    width: 40vw;
+    border-radius: 999px;
+  }
+  .app-shell[data-theme] .arena-sidebar {
+    position: absolute;
+    top: 84px;
+    bottom: auto;
+    left: 8px;
+    width: calc(12.4vw - 8px);
+    height: 556px;
+    box-sizing: border-box;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #1d55c9;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .app-shell[data-theme] .arena-sidebar button {
+    padding: 11px 10px;
+  }
+  .app-shell[data-theme] .arena-promo {
+    padding: 68px 4px 8px;
+    font-size: 1rem;
+  }
+  .app-shell[data-theme] .page {
+    padding: 4px 8px 16px calc(12.4vw + 10px);
+  }
+  .app-shell[data-theme] .page-intro {
+    display: none;
+  }
+  .app-shell[data-theme] .layout {
+    grid-template-columns: minmax(0, 1fr) 24vw;
+    gap: 10px;
+  }
+  .app-shell[data-theme] .layout > .middle-column .scoreboard-panel {
+    height: 556px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin: 0;
+  }
+  .app-shell[data-theme] .layout > .ask-dock {
+    margin-left: calc(2px - 12.4vw);
+  }
+  .app-shell[data-theme] .right-column {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .app-shell[data-theme] .right-column .chat-panel {
+    height: 400px !important;
+    max-height: 400px !important;
+  }
+}
+
+/* Three boxes in one row: matches, coming up, match day */
+@media (min-width: 1181px) {
+  .app-shell .layout > .left-column {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .app-shell .left-column > .match-list-panel,
+  .app-shell .left-column > .upcoming-panel,
+  .app-shell .left-column > .match-day-panel {
+    grid-row: 1 !important;
+    height: 560px;
+    box-sizing: border-box;
+    margin: 0;
+    overflow-y: auto;
+  }
+  .app-shell .left-column > .match-day-panel {
+    grid-column: 3 !important;
+  }
+  .app-shell .match-list-panel .match-list-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  .app-shell .match-day-panel .match-day-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}
+
+/* Blue mockup style for the lower boxes and other panels */
+.app-shell[data-theme] .panel {
+  background-color: #04102f !important;
+  background-image: linear-gradient(160deg, #0a1b48, #04102f) !important;
+  border: 1px solid #1d6bff !important;
+  box-shadow: 0 0 16px #0a6cff55 !important;
+  border-radius: 16px;
+}
+.app-shell[data-theme] .scoreboard-panel {
+  background-image:
+    linear-gradient(#06163faa, #04102fee), url("/stadium.jpg") !important;
+  background-size: cover !important;
+}
+.app-shell[data-theme]
+  .left-column
+  :is(.match-card, .upcoming-row, .match-day-stats > div, .match-day-note) {
+  background: #0b1d4d !important;
+  border: 1px solid #24458f !important;
+  border-radius: 12px;
+}
+.app-shell[data-theme] .left-column .upcoming-row {
+  margin-bottom: 8px;
+}
+.app-shell[data-theme] .left-column .match-card.selected {
+  border-color: #35bfff !important;
+  box-shadow: 0 0 14px #1684ff88;
+}
+.app-shell[data-theme]
+  .left-column
+  :is(.arena-tabs button, .filter-row button) {
+  background: #06163f;
+  border: 1px solid #24458f;
+  color: #fff;
+  border-radius: 10px;
+}
+.app-shell[data-theme]
+  .left-column
+  :is(.arena-tabs button[aria-pressed="true"], .filter-row button.selected) {
+  background: #0a6cff;
+  border-color: #4ea1ff;
+}
+
+/* Fourth column: live match insights */
+@media (min-width: 1181px) {
+  .app-shell .layout > .left-column {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .app-shell .layout > .right-column {
+    grid-row: 1 / span 2;
+  }
+  .app-shell .left-column > .desktop-match-insights {
+    grid-column: 4 !important;
+    grid-row: 1 !important;
+    height: 560px;
+    box-sizing: border-box;
+    margin: 0;
+    overflow-y: auto;
+  }
+}
+
+/* Stadium picture behind the team scores */
+.app-shell[data-theme] .scoreboard-panel {
+  background: #07143a !important;
+}
+.app-shell[data-theme] .scoreboard-main {
+  min-height: 230px;
+  padding: 20px;
+  border-radius: 12px;
+  background:
+    linear-gradient(#06163f33, #06163f55),
+    url("/match-hero.jpg") center bottom / cover no-repeat !important;
+  text-shadow: 0 2px 8px #000;
+}
+.app-shell[data-theme] .scoreboard-main :is(.batting-team, .bowling-team) {
+  background: transparent !important;
+}
+
+/* One stadium banner across the whole score header */
+.app-shell[data-theme] .scoreboard-panel {
+  background: #020b26 url("/match-hero.jpg") top center / 100% 360px no-repeat !important;
+}
+.app-shell[data-theme]
+  :is(.scoreboard-top, .scoreboard-main, .chase-note + .none) {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+.app-shell[data-theme] .scoreboard-main {
+  min-height: 200px;
+  box-shadow: none !important;
+}
+.app-shell[data-theme] .chase-note {
+  background: #06235fee !important;
+}
+
+/* National flags above the team names */
+.app-shell[data-theme] .team-crest[data-team="IND" i],
+.app-shell[data-theme] .team-flag[data-team="IND" i],
+.app-shell[data-theme] .card-flag[data-team="IND" i],
+.app-shell[data-theme] .team-crest[data-team="India" i],
+.app-shell[data-theme] .team-flag[data-team="India" i],
+.app-shell[data-theme] .card-flag[data-team="India" i] {
+  width: 96px;
+  height: 72px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iZmxhZy1pY29ucy1pbiIgdmlld0JveD0iMCAwIDY0MCA0ODAiPgogIDxwYXRoIGZpbGw9IiNmOTMiIGQ9Ik0wIDBoNjQwdjE2MEgweiIvPgogIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDE2MGg2NDB2MTYwSDB6Ii8+CiAgPHBhdGggZmlsbD0iIzEyODgwNyIgZD0iTTAgMzIwaDY0MHYxNjBIMHoiLz4KICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCgzLjIgMCAwIDMuMiAzMjAgMjQwKSI+CiAgICA8Y2lyY2xlIHI9IjIwIiBmaWxsPSIjMDA4Ii8+CiAgICA8Y2lyY2xlIHI9IjE3LjUiIGZpbGw9IiNmZmYiLz4KICAgIDxjaXJjbGUgcj0iMy41IiBmaWxsPSIjMDA4Ii8+CiAgICA8ZyBpZD0iaW4tZCI+CiAgICAgIDxnIGlkPSJpbi1jIj4KICAgICAgICA8ZyBpZD0iaW4tYiI+CiAgICAgICAgICA8ZyBpZD0iaW4tYSIgZmlsbD0iIzAwOCI+CiAgICAgICAgICAgIDxjaXJjbGUgcj0iLjkiIHRyYW5zZm9ybT0icm90YXRlKDcuNSAtOC44IDEzMy41KSIvPgogICAgICAgICAgICA8cGF0aCBkPSJNMCAxNy41LjYgNyAwIDJsLS42IDV6Ii8+CiAgICAgICAgICA8L2c+CiAgICAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNpbi1hIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSgxNSkiLz4KICAgICAgICA8L2c+CiAgICAgICAgPHVzZSB4bGluazpocmVmPSIjaW4tYiIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoMzApIi8+CiAgICAgIDwvZz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjaW4tYyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoNjApIi8+CiAgICA8L2c+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNpbi1kIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNpbi1kIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTIwKSIvPgogIDwvZz4KPC9zdmc+Cg==")
+    center / cover;
+}
+.app-shell[data-theme] .team-crest[data-team="AUS" i],
+.app-shell[data-theme] .team-flag[data-team="AUS" i],
+.app-shell[data-theme] .card-flag[data-team="AUS" i],
+.app-shell[data-theme] .team-crest[data-team="Australia" i],
+.app-shell[data-theme] .team-flag[data-team="Australia" i],
+.app-shell[data-theme] .card-flag[data-team="Australia" i] {
+  width: 96px;
+  height: 72px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWF1IiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPHBhdGggZmlsbD0iIzAwMDA4QiIgZD0iTTAgMGg2NDB2NDgwSDB6Ii8+CiAgPHBhdGggZmlsbD0iI2ZmZiIgZD0ibTM3LjUgMCAxMjIgOTAuNUwyODEgMGgzOXYzMWwtMTIwIDg5LjUgMTIwIDg5VjI0MGgtNDBsLTEyMC04OS41TDQwLjUgMjQwSDB2LTMwbDExOS41LTg5TDAgMzJWMHoiLz4KICA8cGF0aCBmaWxsPSJyZWQiIGQ9Ik0yMTIgMTQwLjUgMzIwIDIyMHYyMGwtMTM1LjUtOTkuNXptLTkyIDEwIDMgMTcuNS05NiA3Mkgwek0zMjAgMHYxLjVsLTEyNC41IDk0IDEtMjJMMjk1IDB6TTAgMGwxMTkuNSA4OGgtMzBMMCAyMXoiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTIwLjUgMHYyNDBoODBWMHpNMCA4MHY4MGgzMjBWODB6Ii8+CiAgPHBhdGggZmlsbD0icmVkIiBkPSJNMCA5Ni41djQ4aDMyMHYtNDh6TTEzNi41IDB2MjQwaDQ4VjB6Ii8+CiAgPHBhdGggZmlsbD0iI2ZmZiIgZD0ibTUyNyAzOTYuNy0yMC41IDIuNiAyLjIgMjAuNS0xNC44LTE0LjQtMTQuNyAxNC41IDItMjAuNS0yMC41LTIuNCAxNy4zLTExLjItMTAuOS0xNy41IDE5LjYgNi41IDYuOS0xOS41IDcuMSAxOS40IDE5LjUtNi43LTEwLjcgMTcuNnptLTMuNy0xMTcuMiAyLjctMTMtOS44LTkgMTMuMi0xLjUgNS41LTEyLjEgNS41IDEyLjEgMTMuMiAxLjUtOS44IDkgMi43IDEzLTExLjYtNi42em0tMTA0LjEtNjAtMjAuMyAyLjIgMS44IDIwLjMtMTQuNC0xNC41LTE0LjggMTQuMSAyLjQtMjAuMy0yMC4yLTIuNyAxNy4zLTEwLjgtMTAuNS0xNy41IDE5LjMgNi44TDM4NyAxNzhsNi43IDE5LjMgMTkuNC02LjMtMTAuOSAxNy4zIDE3LjEgMTEuMlpNNjIzIDE4Ni43bC0yMC45IDIuNyAyLjMgMjAuOS0xNS4xLTE0LjctMTUgMTQuOCAyLjEtMjEtMjAuOS0yLjQgMTcuNy0xMS41LTExLjEtMTcuOSAyMCA2LjcgNy0xOS44IDcuMiAxOS44IDE5LjktNi45LTExIDE4em0tOTYuMS04My41LTIwLjcgMi4zIDEuOSAyMC44LTE0LjctMTQuOC0xNS4xIDE0LjQgMi40LTIwLjctMjAuNy0yLjggMTcuNy0xMUw0NjcgNzMuNWwxOS43IDYuOSA3LjMtMTkuNSA2LjggMTkuNyAxOS44LTYuNS0xMS4xIDE3LjZ6TTIzNCAzODUuN2wtNDUuOCA1LjQgNC42IDQ1LjktMzIuOC0zMi40LTMzIDMyLjIgNC45LTQ1LjktNDUuOC01LjggMzguOS0yNC44LTI0LTM5LjQgNDMuNiAxNSAxNS44LTQzLjQgMTUuNSA0My41IDQzLjctMTQuNy0yNC4zIDM5LjIgMzguOCAyNS4xWiIvPgo8L3N2Zz4K")
+    center / cover;
+}
+.app-shell[data-theme] .team-crest[data-team="NZ" i],
+.app-shell[data-theme] .team-flag[data-team="NZ" i],
+.app-shell[data-theme] .card-flag[data-team="NZ" i],
+.app-shell[data-theme] .team-crest[data-team="New Zealand" i],
+.app-shell[data-theme] .team-flag[data-team="New Zealand" i],
+.app-shell[data-theme] .card-flag[data-team="New Zealand" i] {
+  width: 96px;
+  height: 72px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iZmxhZy1pY29ucy1ueiIgdmlld0JveD0iMCAwIDY0MCA0ODAiPgogIDxkZWZzPgogICAgPGcgaWQ9Im56LWIiPgogICAgICA8ZyBpZD0ibnotYSI+CiAgICAgICAgPHBhdGggZD0iTTAtLjN2LjVsMS0uNXoiLz4KICAgICAgICA8cGF0aCBkPSJNLjIuMyAwLS4xbDEtLjJ6Ii8+CiAgICAgIDwvZz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjbnotYSIgdHJhbnNmb3JtPSJzY2FsZSgtMSAxKSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNuei1hIiB0cmFuc2Zvcm09InJvdGF0ZSg3MiAwIDApIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI256LWEiIHRyYW5zZm9ybT0icm90YXRlKC03MiAwIDApIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI256LWEiIHRyYW5zZm9ybT0ic2NhbGUoLTEgMSlyb3RhdGUoNzIpIi8+CiAgICA8L2c+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiMwMDI0N2QiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTAgMGg2NDB2NDgwSDB6Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTExMSAzNi4xKXNjYWxlKC42NjgyNSkiPgogICAgPHVzZSB4bGluazpocmVmPSIjbnotYiIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTAwIDEyMClzY2FsZSg0NS40KSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjbnotYiIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2NjMTQyYiIgdHJhbnNmb3JtPSJtYXRyaXgoMzAgMCAwIDMwIDkwMCAxMjApIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKDgyIDUyNS4yIDExNC42KXNjYWxlKC42NjgyNSkiPgogICAgPHVzZSB4bGluazpocmVmPSIjbnotYiIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTgyIDUxOSAtNDU3Ljcpc2NhbGUoNDAuNCkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI256LWIiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNjYzE0MmIiIHRyYW5zZm9ybT0icm90YXRlKC04MiA1MTkgLTQ1Ny43KXNjYWxlKDI1KSIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSg4MiA1MjUuMiAxMTQuNilzY2FsZSguNjY4MjUpIj4KICAgIDx1c2UgeGxpbms6aHJlZj0iI256LWIiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0icm90YXRlKC04MiA2NjguNiAtMzI3Ljcpc2NhbGUoNDUuNCkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI256LWIiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNjYzE0MmIiIHRyYW5zZm9ybT0icm90YXRlKC04MiA2NjguNiAtMzI3Ljcpc2NhbGUoMzApIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMTEgMzYuMSlzY2FsZSguNjY4MjUpIj4KICAgIDx1c2UgeGxpbms6aHJlZj0iI256LWIiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkwMCA0ODApc2NhbGUoNTAuNCkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI256LWIiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNjYzE0MmIiIHRyYW5zZm9ybT0ibWF0cml4KDM1IDAgMCAzNSA5MDAgNDgwKSIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSIjMDEyMTY5IiBkPSJNMCAwaDMyMHYyNDBIMHoiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJtMzcuNSAwIDEyMiA5MC41TDI4MSAwaDM5djMxbC0xMjAgODkuNSAxMjAgODlWMjQwaC00MGwtMTIwLTg5LjVMNDAuNSAyNDBIMHYtMzBsMTE5LjUtODlMMCAzMlYweiIvPgogIDxwYXRoIGZpbGw9IiNjODEwMmUiIGQ9Ik0yMTIgMTQwLjUgMzIwIDIyMHYyMGwtMTM1LjUtOTkuNXptLTkyIDEwIDMgMTcuNS05NiA3Mkgwek0zMjAgMHYxLjVsLTEyNC41IDk0IDEtMjJMMjk1IDB6TTAgMGwxMTkuNSA4OGgtMzBMMCAyMXoiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTIwLjUgMHYyNDBoODBWMHpNMCA4MHY4MGgzMjBWODB6Ii8+CiAgPHBhdGggZmlsbD0iI2M4MTAyZSIgZD0iTTAgOTYuNXY0OGgzMjB2LTQ4ek0xMzYuNSAwdjI0MGg0OFYweiIvPgo8L3N2Zz4K")
+    center / cover;
+}
+.app-shell[data-theme] .team-crest[data-team="ENG" i],
+.app-shell[data-theme] .team-flag[data-team="ENG" i],
+.app-shell[data-theme] .card-flag[data-team="ENG" i],
+.app-shell[data-theme] .team-crest[data-team="England" i],
+.app-shell[data-theme] .team-flag[data-team="England" i],
+.app-shell[data-theme] .card-flag[data-team="England" i] {
+  width: 96px;
+  height: 72px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWdiLWVuZyIgdmlld0JveD0iMCAwIDY0MCA0ODAiPgogIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPgogIDxwYXRoIGZpbGw9IiNjZTExMjQiIGQ9Ik0yODEuNiAwaDc2Ljh2NDgwaC03Ni44eiIvPgogIDxwYXRoIGZpbGw9IiNjZTExMjQiIGQ9Ik0wIDIwMS42aDY0MHY3Ni44SDB6Ii8+Cjwvc3ZnPgo=")
+    center / cover;
+}
+.app-shell[data-theme] .team-crest[data-team="RSA" i],
+.app-shell[data-theme] .team-flag[data-team="RSA" i],
+.app-shell[data-theme] .card-flag[data-team="RSA" i],
+.app-shell[data-theme] .team-crest[data-team="South Africa" i],
+.app-shell[data-theme] .team-flag[data-team="South Africa" i],
+.app-shell[data-theme] .card-flag[data-team="South Africa" i] {
+  width: 96px;
+  height: 72px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLXphIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9InphLWEiPgogICAgICA8cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNLTcxLjkgMGg2ODIuN3Y1MTJILTcxLjl6Ii8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KICA8ZyBjbGlwLXBhdGg9InVybCgjemEtYSkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY3LjQpc2NhbGUoLjkzNzQ4KSI+CiAgICA8ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZS13aWR0aD0iMXB0Ij4KICAgICAgPHBhdGggZmlsbD0iIzAwMDAwMSIgZD0iTS03MS45IDQwNy44VjEwNC40TDE1NCAyNTYuMXoiLz4KICAgICAgPHBhdGggZmlsbD0iIzAwMGM4YSIgZD0ibTgyLjIgNTEyLjEgMjUzLjYtMTcwLjZINjk2VjUxMkg4Mi4yeiIvPgogICAgICA8cGF0aCBmaWxsPSIjZTEzOTJkIiBkPSJNNjYgMGg2MzB2MTcwLjhIMzM1LjdTNjkuMy0xLjcgNjYgMCIvPgogICAgICA8cGF0aCBmaWxsPSIjZmZiOTE1IiBkPSJNLTcxLjkgNjR2NDAuNEwxNTQgMjU2LTcyIDQwNy44djQwLjNsMjg0LjUtMTkyeiIvPgogICAgICA8cGF0aCBmaWxsPSIjMDA3ODQ3IiBkPSJNLTcxLjkgNjRWMGg5NWwzMDEuMiAyMDRoMzcxLjh2MTA0LjJIMzI0LjNMMjMgNTEyaC05NC45di02My45bDI4NC40LTE5MkwtNzEuOCA2NHoiLz4KICAgICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIzIDBoNTkuMmwyNTMuNiAxNzAuN0g2OTZWMjA0SDMyNC4zem0wIDUxMi4xaDU5LjJsMjUzLjYtMTcwLjZINjk2di0zMy4ySDMyNC4zTDIzIDUxMnoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=")
+    center / cover;
+}
+.app-shell[data-theme] .scoreboard-main :is(.batting-team, .bowling-team) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Match Fans chat design */
+.app-shell[data-theme] .chat-panel {
+  display: flex !important;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 !important;
+  border: 2px solid #1684ff !important;
+  border-radius: 20px !important;
+  background: #020b2b !important;
+  box-shadow: 0 0 22px #1684ff88 !important;
+}
+.app-shell[data-theme] .right-column .chat-panel {
+  height: 560px !important;
+  max-height: 560px !important;
+}
+.app-shell[data-theme] .chat-panel .chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-bottom: 2px solid #1684ff;
+  background: #06154a url("/chat-ball.jpg") right center / auto 100% no-repeat !important;
+}
+.app-shell[data-theme] .chat-panel .chat-header .chat-avatar {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 0;
+  font-size: 0;
+  background: url("/chat-avatar.png") center / cover !important;
+}
+.app-shell[data-theme] .chat-panel .chat-header h2 {
+  color: #fff;
+  margin: 0;
+  font-size: 1.35rem;
+}
+.app-shell[data-theme] .chat-panel .chat-header h2::after {
+  content: " ✔";
+  color: #2e9bff;
+  font-size: 0.8em;
+}
+.app-shell[data-theme] .chat-panel .chat-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: #04103c url("/chat-bg.jpg") center bottom / cover no-repeat !important;
+}
+.app-shell[data-theme] .chat-panel .chat-day {
+  width: fit-content;
+  margin: 8px auto 14px;
+  padding: 6px 20px;
+  border: 1px solid #1d6bff;
+  border-radius: 99px;
+  background: #06154acc;
+  color: #fff;
+  font-weight: 700;
+}
+.app-shell[data-theme] .chat-panel .chat-bubble {
+  background: #07174ae8 !important;
+  border: 1px solid #1d55c9 !important;
+  border-radius: 14px !important;
+  color: #fff;
+}
+.app-shell[data-theme] .chat-panel .chat-bubble :is(b, p) {
+  color: #fff !important;
+}
+.app-shell[data-theme] .chat-panel .chat-member-avatar {
+  background: #07174a !important;
+  border: 1px solid #1d6bff;
+  color: #fff;
+  border-radius: 50%;
+}
+.app-shell[data-theme] .chat-panel .chat-quick {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  background: #020b2b !important;
+  border-block: 1px solid #1d55c9;
+}
+.app-shell[data-theme] .chat-panel .chat-quick button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #1d6bff;
+  background: #07174a !important;
+  font-size: 1.3rem;
+}
+.app-shell[data-theme] .chat-panel .chat-compose {
+  padding: 10px 12px;
+  background: #020b2b !important;
+  border: 0;
+}
+.app-shell[data-theme] .chat-panel .compose-row {
+  display: flex;
+  gap: 10px;
+  background: transparent;
+}
+.app-shell[data-theme] .chat-panel .compose-row input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 1px solid #1d6bff !important;
+  background: #07174a !important;
+  color: #fff !important;
+}
+.app-shell[data-theme] .chat-panel .send-btn {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #35bfff;
+  background: #0a6cff !important;
+  color: #fff;
+  opacity: 1;
+}
+.app-shell[data-theme] .chat-panel .chat-compose > small {
+  display: block;
+  margin-top: 8px;
+  text-align: center;
+  color: #cfdcff;
+}
+.app-shell[data-theme] .chat-panel .chat-compose > small::before {
+  content: "🛡️ ";
+}
+
+/* Fit the chat artwork */
+.app-shell[data-theme] .right-column .chat-panel .chat-body {
+  background-position: 92% bottom !important;
+  background-size: cover !important;
+}
+.app-shell[data-theme]
+  .right-column
+  .chat-panel
+  :is(.chat-message-row, .chat-meta, .chat-header > div) {
+  background: transparent !important;
+}
+.app-shell[data-theme] .right-column .chat-panel .chat-quick button {
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+
+/* Four boxes, design styling */
+.app-shell[data-theme]
+  .left-column
+  > :is(
+    .match-list-panel,
+    .upcoming-panel,
+    .match-day-panel,
+    .desktop-match-insights
+  ) {
+  border: 2px solid #1684ff !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 0 18px #1684ff77,
+    inset 0 0 30px #0a3da855 !important;
+  background-color: #04103c !important;
+  background-image: none;
+  background-repeat: no-repeat !important;
+  background-position: center bottom !important;
+  background-size: 100% auto !important;
+}
+.app-shell[data-theme] .left-column > .upcoming-panel {
+  background-image: url("/art-upcoming.jpg") !important;
+  padding-bottom: 210px;
+}
+.app-shell[data-theme] .left-column > .match-day-panel {
+  background-image: url("/art-matchday.jpg") !important;
+  padding-bottom: 80px;
+}
+.app-shell[data-theme] .left-column > .desktop-match-insights {
+  background-image: url("/art-insights.jpg") !important;
+  padding-bottom: 100px;
+}
+.app-shell[data-theme]
+  .left-column
+  > :is(
+    .match-list-panel,
+    .upcoming-panel,
+    .match-day-panel,
+    .desktop-match-insights
+  )
+  h2 {
+  color: #fff;
+  font-size: 1.2rem;
+}
+.app-shell[data-theme] .left-column > .match-list-panel h2::before {
+  content: "📅 ";
+}
+.app-shell[data-theme] .left-column > .upcoming-panel h2::before {
+  content: "🕒 ";
+}
+.app-shell[data-theme] .left-column > .match-day-panel h2::before {
+  content: "📊 ";
+}
+.app-shell[data-theme] .left-column > .desktop-match-insights h2::before {
+  content: "💡 ";
+}
+.app-shell[data-theme]
+  .left-column
+  > :is(
+    .match-list-panel,
+    .upcoming-panel,
+    .match-day-panel,
+    .desktop-match-insights
+  )
+  .eyebrow {
+  display: none;
+}
+.app-shell[data-theme]
+  .left-column
+  > :is(.match-list-panel, .upcoming-panel)
+  button:is([class*="row"], [class*="card"]),
+.app-shell[data-theme] .left-column > .upcoming-panel .upcoming-row {
+  border: 1px solid #1d55c9 !important;
+  border-radius: 12px !important;
+  background: #06164acc !important;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.app-shell[data-theme]
+  .left-column
+  > .upcoming-panel
+  .upcoming-row
+  :is(time, span:last-child) {
+  color: #16e0ff;
+  font-weight: 700;
+}
+.app-shell[data-theme] .left-column > .match-day-panel .match-day-stats > * {
+  border: 1px solid #1d6bff !important;
+  border-radius: 14px;
+  background: #06164acc !important;
+  color: #fff;
+  min-height: 150px;
+}
+.app-shell[data-theme]
+  .left-column
+  > .match-day-panel
+  .match-day-stats
+  > *::before {
+  display: block;
+  font-size: 2rem;
+}
+.app-shell[data-theme]
+  .left-column
+  > .match-day-panel
+  .match-day-stats
+  > :nth-child(1)::before {
+  content: "▶️";
+}
+.app-shell[data-theme]
+  .left-column
+  > .match-day-panel
+  .match-day-stats
+  > :nth-child(2)::before {
+  content: "📅";
+}
+.app-shell[data-theme]
+  .left-column
+  > .match-day-panel
+  .match-day-stats
+  > :nth-child(3)::before {
+  content: "🏏";
+}
+.app-shell[data-theme]
+  .left-column
+  > .match-day-panel
+  .match-day-stats
+  > :nth-child(4)::before {
+  content: "👥";
+}
+.app-shell[data-theme] .left-column > .match-day-panel .match-day-note {
+  border: 1px solid #1684ff;
+  border-radius: 12px;
+  background: #06164a;
+  color: #fff;
+}
+.app-shell[data-theme] .left-column > .match-day-panel .match-day-note::before {
+  content: "🏆 ";
+}
+.app-shell[data-theme] .left-column > .desktop-match-insights .insight-refresh {
+  border: 1px solid #1684ff;
+  border-radius: 10px;
+  background: #06235f;
+  color: #16e0ff;
+}
+
+/* Banner at the top of the page */
+.app-shell[data-theme] .site-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 20px;
+  box-sizing: border-box;
+  margin: 0 0 10px;
+  padding: 14px 24px;
+  border: 2px solid #16a8ff;
+  border-radius: 22px;
+  box-shadow: 0 0 20px #1684ff88;
+  background:
+    url("/banner-ball.jpg") right bottom / auto 75% no-repeat,
+    url("/banner-crowd.jpg") 52% center / auto 100% no-repeat,
+    #03103a !important;
+  color: #fff;
+}
+.app-shell[data-theme] .site-footer .footer-brand {
+  display: grid;
+  grid-template-columns: 90px auto;
+  align-items: center;
+  column-gap: 16px;
+}
+.app-shell[data-theme] .site-footer .footer-brand > span {
+  grid-row: span 2;
+  width: 90px;
+  height: 84px;
+  font-size: 0;
+  background: url("/banner-batter.png") center / contain no-repeat;
+}
+.app-shell[data-theme] .site-footer .footer-brand b {
+  color: #fff;
+  font-size: 2.2rem;
+  font-style: italic;
+}
+.app-shell[data-theme] .site-footer .footer-brand em {
+  color: #16c8ff;
+  text-transform: uppercase;
+}
+.app-shell[data-theme] .site-footer .footer-brand small {
+  color: #e5edff;
+  font-style: italic;
+  font-size: 1rem;
+}
+.app-shell[data-theme] .site-footer .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.app-shell[data-theme] .site-footer .footer-links button {
+  padding: 14px 26px;
+  border-radius: 99px;
+  border: 1px solid #16a8ff;
+  background: #03103acc;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.app-shell[data-theme] .site-footer .footer-links button:first-child {
+  background: #0756ff;
+  box-shadow: 0 0 16px #1684ff;
+}
+.app-shell[data-theme] .site-footer .footer-links button:nth-child(1)::before,
+.app-shell[data-theme] .site-footer .footer-links button:nth-child(2)::before {
+  content: "📊 ";
+}
+.app-shell[data-theme] .site-footer .footer-links button:nth-child(3)::before {
+  content: "❓ ";
+}
+.app-shell[data-theme] .site-footer p {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  padding-top: 10px;
+  border-top: 2px solid #16a8ff;
+  color: #e5edff;
+}
+.app-shell[data-theme] .site-footer p::before {
+  content: "★  ";
+  color: #16c8ff;
+  font-size: 1.2rem;
+}
+@media (min-width: 1181px) {
+  .app-shell[data-theme] .site-footer {
+    height: 160px;
+    margin-left: calc(2px - 12.4vw);
+  }
+  .app-shell[data-theme] .arena-sidebar {
+    top: 254px;
+  }
+}
+
+/* One large voice assistant */
+@media (min-width: 1181px) {
+  .app-shell
+    .layout
+    :is(.left-column, .middle-column, .right-column)
+    .ask-panel {
+    display: none !important;
+  }
+  .app-shell .layout > .ask-dock ~ .ask-dock {
+    display: none;
+  }
+}
+.app-shell[data-theme] .ask-dock .ask-panel {
+  min-height: 240px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 55%, #0a3da8aa, transparent 45%), #04103c;
+}
+.app-shell[data-theme] .ask-dock .ask-panel h2 {
+  font-size: 1.7rem;
+  color: #fff;
+}
+.app-shell[data-theme] .ask-dock .ask-form input {
+  height: 62px;
+  font-size: 1.05rem;
+  border: 1px solid #1684ff;
+  background: #06164a;
+  color: #fff;
+}
+.app-shell[data-theme] .ask-dock .voice-btn {
+  width: 96px;
+  height: 96px;
+  font-size: 38px;
+}
+
+/* Larger, readable fan chat text */
+.app-shell .chat-panel .chat-bubble p {
+  font-size: 15px !important;
+  line-height: 1.45;
+}
+.app-shell .chat-panel .chat-bubble b {
+  font-size: 14px !important;
+}
+.app-shell .chat-panel .chat-bubble :is(blockquote, time) {
+  font-size: 12px !important;
+}
+.app-shell .chat-panel .compose-row input {
+  font-size: 15px !important;
+}
+
+/* Bottom dashboard: more space, equal heights */
+@media (min-width: 1181px) {
+  .app-shell .layout > .left-column {
+    gap: 22px !important;
+    align-items: stretch;
+    margin-top: 12px;
+  }
+  .app-shell[data-theme]
+    .layout
+    > .left-column
+    > :is(
+      .match-list-panel,
+      .upcoming-panel,
+      .match-day-panel,
+      .desktop-match-insights
+    ) {
+    height: 600px !important;
+    min-height: 600px !important;
+    max-height: 600px !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding-top: 22px;
+    padding-left: 20px;
+    padding-right: 20px;
+    overflow-y: auto;
+  }
+}
+
+/* Responsive: laptop, tablet, phone */
+.app-shell[data-theme] {
+  overflow-x: clip;
+}
+.app-shell[data-theme] img {
+  max-width: 100%;
+}
+@media (min-width: 1181px) and (max-width: 1500px) {
+  .app-shell[data-theme] .layout > .left-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .app-shell[data-theme] .layout > .left-column > .match-list-panel {
+    grid-area: 1 / 1 !important;
+  }
+  .app-shell[data-theme] .layout > .left-column > .upcoming-panel {
+    grid-area: 1 / 2 !important;
+  }
+  .app-shell[data-theme] .layout > .left-column > .match-day-panel {
+    grid-area: 2 / 1 !important;
+  }
+  .app-shell[data-theme] .layout > .left-column > .desktop-match-insights {
+    grid-area: 2 / 2 !important;
+  }
+  .app-shell[data-theme] .site-footer .footer-brand b {
+    font-size: 1.6rem;
+  }
+  .app-shell[data-theme] .site-footer .footer-links button {
+    padding: 10px 14px;
+  }
+}
+@media (max-width: 1180px) {
+  .app-shell[data-theme] .site-footer {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .app-shell[data-theme]
+    .left-column
+    > :is(
+      .match-list-panel,
+      .upcoming-panel,
+      .match-day-panel,
+      .desktop-match-insights
+    ) {
+    height: auto !important;
+    max-height: 560px;
+  }
+}
+@media (max-width: 699px) {
+  .app-shell[data-theme] .left-column {
+    display: flex !important;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .app-shell[data-theme] .site-footer .footer-brand {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .app-shell[data-theme] .site-footer .footer-brand > span {
+    width: 56px;
+    height: 56px;
+  }
+  .app-shell[data-theme] .site-footer .footer-brand b {
+    font-size: 1.4rem;
+  }
+  .app-shell[data-theme] .site-footer .footer-links {
+    gap: 8px;
+  }
+  .app-shell[data-theme] .site-footer .footer-links button {
+    padding: 9px 12px;
+  }
+  .app-shell[data-theme] .site-footer p {
+    display: none;
+  }
+  .app-shell[data-theme] .scoreboard-main {
+    gap: 6px;
+    padding: 10px;
+    min-height: 170px;
+  }
+  .app-shell[data-theme] .scoreboard-main::before {
+    padding: 8px 2px;
+  }
+  .app-shell[data-theme] .scoreboard-main .team-crest[data-team] {
+    width: 56px;
+    height: 42px;
+  }
+  .app-shell[data-theme] .opponent-score {
+    font-size: 1.6rem;
+  }
+  .app-shell[data-theme] .chase-note {
+    max-width: 92%;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  .app-shell[data-theme] .match-tabs {
+    flex-wrap: wrap;
+  }
+  .app-shell[data-theme] .ask-panel {
+    padding: 16px !important;
+  }
+  .app-shell[data-theme] .ask-panel::before {
+    display: none;
+  }
+  .app-shell[data-theme] .ask-form .voice-btn {
+    width: 58px;
+    height: 58px;
+    font-size: 24px;
+  }
+}
+
+/* Card flags, bottom row, footer */
+.app-shell[data-theme] .team-line .team-flag[data-team] {
+  display: inline-block;
+  width: 22px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.app-shell[data-theme] .bottom-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.app-shell[data-theme] .br-card {
+  padding: 20px;
+  border: 2px solid #1684ff;
+  border-radius: 18px;
+  background: #04103c;
+  color: #fff;
+  box-shadow: 0 0 18px #1684ff66;
+}
+.app-shell[data-theme] .br-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: #fff;
+}
+.app-shell[data-theme] .br-leader {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 90px auto;
+  gap: 8px;
+  align-items: center;
+}
+.app-shell[data-theme] .br-leader meter {
+  width: 100%;
+}
+.app-shell[data-theme] .br-ai {
+  background:
+    url("/robot.png") right bottom / auto 80% no-repeat,
+    #04103c;
+  padding-right: 130px;
+}
+.app-shell[data-theme] .br-ai button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #0a6cff;
+  color: #fff;
+  cursor: pointer;
+}
+.app-shell[data-theme] .end-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 18px 8px;
+  border-top: 2px solid #1d55c9;
+  color: #fff;
+}
+.app-shell[data-theme] .end-footer em {
+  color: #16c8ff;
+  font-style: normal;
+}
+
+/* Fixes from the full-page screenshot */
+.app-shell[data-theme] .card-flag[data-team] {
+  display: inline-block;
+  width: 22px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.app-shell[data-theme] .layout > .middle-column .scoreboard-panel {
+  height: auto !important;
+  overflow: visible !important;
+}
+.app-shell[data-theme] .scoreboard-panel .all-balls-list {
+  max-height: 240px;
+  overflow-y: auto;
+}
+.app-shell[data-theme] .scoreboard-panel {
+  background-size: 100% 330px !important;
+}
+.app-shell[data-theme] .scoreboard-main :is(.team-title, .team-overs, small) {
+  color: #fff !important;
+  font-size: 1rem;
+}
+.app-shell[data-theme] .arena-promo {
+  background:
+    url("/trophy.png") center 10px / auto 64px no-repeat,
+    #07143a !important;
+  padding: 86px 6px 12px !important;
+}
+.app-shell[data-theme] .arena-promo::before,
+.app-shell[data-theme] .arena-promo::after {
+  display: none;
+}
+.app-shell[data-theme]
+  .desktop-match-insights
+  :is(h3, h4, small, span, .insight-muted, .insight-status) {
+  color: #b8caf5 !important;
+}
+.app-shell[data-theme] .desktop-match-insights b,
+.app-shell[data-theme] .desktop-match-insights strong {
+  color: #fff !important;
+}
+.app-shell[data-theme] .site-footer .footer-links button,
+.app-shell[data-theme] .site-footer p {
+  font-size: 0.95rem;
+}
+.app-shell[data-theme] .site-footer {
+  background: #03103a !important;
+  overflow: hidden;
+}
+@media (min-width: 1181px) {
+  .app-shell[data-theme] .layout > .left-column,
+  .app-shell[data-theme] .bottom-row,
+  .app-shell[data-theme] .end-footer {
+    margin-left: calc(2px - 12.4vw) !important;
+  }
+}
+
+/* Clean break between card row and bottom sections */
+.app-shell[data-theme] .layout {
+  position: relative;
+  margin-bottom: 0;
+}
+.app-shell[data-theme] .layout > .left-column {
+  overflow: visible;
+  max-height: none !important;
+  height: auto !important;
+  position: static !important;
+}
+.app-shell[data-theme] .bottom-row {
+  position: relative;
+  clear: both;
+  margin-top: 22px;
+}
+
+/* Readable small text */
+.app-shell[data-theme] .layout > .left-column small,
+.app-shell[data-theme] .layout > .left-column time,
+.app-shell[data-theme] .layout > .left-column .match-card-status,
+.app-shell[data-theme] .layout > .left-column .match-day-stats span,
+.app-shell[data-theme] .layout > .left-column .match-day-note {
+  font-size: 13px !important;
+  line-height: 1.45;
+}
+.app-shell[data-theme] .layout > .left-column .match-card-team,
+.app-shell[data-theme] .layout > .left-column .upcoming-row b,
+.app-shell[data-theme]
+  .layout
+  > .left-column
+  .desktop-match-insights
+  :is(span, p) {
+  font-size: 14px !important;
+}
+.app-shell[data-theme] :is(.scoreboard-panel, .ask-panel) small,
+.app-shell[data-theme] .all-ball-copy p,
+.app-shell[data-theme] .all-ball-meta {
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+.app-shell[data-theme] .right-column small,
+.app-shell[data-theme] .site-footer :is(p, button) {
+  font-size: 13px !important;
+}
+
+/* Phone: one column, no sideways scrolling */
+@media (max-width: 699px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  .app-shell[data-theme],
+  .app-shell[data-theme] .page {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+  .app-shell[data-theme] .page {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .app-shell[data-theme] .layout,
+  .app-shell[data-theme] .bottom-row {
+    display: flex !important;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .app-shell[data-theme]
+    :is(
+      .layout > *,
+      .left-column > *,
+      .right-column > *,
+      .bottom-row > *,
+      .site-footer,
+      .end-footer
+    ) {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .app-shell[data-theme] :is(p, b, span, h2) {
+    overflow-wrap: anywhere;
+  }
+  .app-shell[data-theme] .br-leader {
+    grid-template-columns: 20px minmax(0, 1fr) 60px auto;
+  }
+  .app-shell[data-theme] .br-ai {
+    padding-right: 90px;
+    background-size: auto 55%;
+  }
+  .app-shell[data-theme] .ask-form {
+    flex-wrap: wrap;
+  }
+  .app-shell[data-theme] .ask-form input {
+    flex: 1 1 100% !important;
+  }
+  .app-shell[data-theme] .chat-quick {
+    gap: 4px;
+  }
+  .app-shell[data-theme] .scoreboard-main {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+}
+
+/* No leftover height between the card row and bottom sections */
+@media (min-width: 1181px) {
+  .app-shell[data-theme] .layout {
+    grid-template-rows: auto auto auto !important;
+    align-content: start;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .app-shell[data-theme] .layout > .left-column {
+    align-self: start;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .app-shell[data-theme] .bottom-row {
+    margin-top: 22px !important;
+  }
+}
+
+/* Pastel ice-blue and lavender theme */
+.app-shell[data-theme],
+.app-shell[data-theme] .page {
+  background: linear-gradient(160deg, #eef4ff, #f4efff 55%, #eef4ff) !important;
+  color: #0d1b57;
+}
+body {
+  background: #eef2ff;
+}
+.app-shell[data-theme] .topbar,
+.app-shell[data-theme] .site-footer,
+.app-shell[data-theme] .end-footer {
+  background: linear-gradient(110deg, #ffffff, #eaf0ff 60%, #efe6ff) !important;
+  color: #0d1b57;
+  border-color: #d5dcfa !important;
+  box-shadow: 0 4px 18px #7b8cde26 !important;
+}
+.app-shell[data-theme] .arena-sidebar,
+.app-shell[data-theme] .panel,
+.app-shell[data-theme] .layout > .left-column > .panel,
+.app-shell[data-theme] .br-card,
+.app-shell[data-theme] .ask-dock .ask-panel,
+.app-shell[data-theme] .right-column .chat-panel {
+  background-color: #fbfcff !important;
+  border: 1px solid #d5dcfa !important;
+  box-shadow: 0 6px 20px #7b8cde2e !important;
+  color: #0d1b57 !important;
+}
+.app-shell[data-theme]
+  .panel
+  :is(h2, h3, h4, p, b, strong, small, span, time, label),
+.app-shell[data-theme] .br-card :is(h2, p, b, span, strong),
+.app-shell[data-theme] .arena-sidebar button,
+.app-shell[data-theme] .arena-promo :is(b, strong, span),
+.app-shell[data-theme] .site-footer :is(b, small, p),
+.app-shell[data-theme] .end-footer {
+  color: #0d1b57 !important;
+}
+.app-shell[data-theme] .site-footer em,
+.app-shell[data-theme] .end-footer em,
+.app-shell[data-theme] .arena-promo :is(em, small),
+.app-shell[data-theme] .upcoming-row :is(time, span:last-child),
+.app-shell[data-theme] .brand em {
+  color: #1668ff !important;
+}
+.app-shell[data-theme] .arena-sidebar button[class*="home"],
+.app-shell[data-theme] .arena-sidebar button.active {
+  background: #1668ff !important;
+  color: #fff !important;
+}
+.app-shell[data-theme] .arena-promo {
+  background:
+    url("/trophy.png") center 10px / auto 64px no-repeat,
+    #eef0ff !important;
+}
+.app-shell[data-theme] .site-footer .footer-links button {
+  background: #fff;
+  color: #0d1b57;
+  border-color: #cfd6fb;
+  box-shadow: none;
+}
+.app-shell[data-theme] .site-footer .footer-links button:first-child,
+.app-shell[data-theme] .br-ai button,
+.app-shell[data-theme] .match-tabs button[aria-pressed="true"] {
+  background: #1668ff !important;
+  color: #fff !important;
+}
+.app-shell[data-theme]
+  .panel
+  :is(
+    .match-card,
+    .upcoming-row,
+    .match-day-stats > *,
+    .match-day-note,
+    .all-ball-row,
+    .chat-bubble,
+    .insight-score,
+    .insight-stats > *
+  ),
+.app-shell[data-theme] .match-list-panel button,
+.app-shell[data-theme] .upcoming-panel button,
+.app-shell[data-theme] .right-column .panel button:not(.send-btn) {
+  background: #f2f4ff !important;
+  border-color: #d9defa !important;
+  color: #0d1b57 !important;
+}
+.app-shell[data-theme] .desktop-match-insights :is(div, article) {
+  background-color: transparent !important;
+}
+.app-shell[data-theme] input,
+.app-shell[data-theme] .chat-panel .compose-row input,
+.app-shell[data-theme] .ask-dock .ask-form input {
+  background: #fff !important;
+  color: #0d1b57 !important;
+  border: 1px solid #cfd6fb !important;
+}
+.app-shell[data-theme] .live-badge,
+.app-shell[data-theme] .match-card [class*="live"],
+.app-shell[data-theme] .match-card [class*="live"] * {
+  color: #fff !important;
+}
+/* Scoreboard keeps white text on the stadium */
+.app-shell[data-theme]
+  .scoreboard-panel
+  .scoreboard-main
+  :is(div, span, b, strong, small),
+.app-shell[data-theme] .scoreboard-panel .scoreboard-main::before {
+  color: #fff !important;
+}
+.app-shell[data-theme] .scoreboard-panel .chase-note {
+  color: #fff !important;
+}
+.app-shell[data-theme] .scoreboard-panel .match-tabs button {
+  background: #eef0ff;
+  color: #0d1b57;
+  border-color: #d5dcfa;
+}
+/* Soft artwork */
+.app-shell[data-theme] .right-column .chat-panel .chat-header {
+  background:
+    linear-gradient(90deg, #fbfcff 55%, #fbfcff55),
+    url("/chat-ball.jpg") right / auto 100% no-repeat !important;
+}
+.app-shell[data-theme] .right-column .chat-panel .chat-body {
+  background:
+    linear-gradient(#f6f7ffcc, #f6f7ffcc),
+    url("/chat-bg.jpg") 92% bottom / cover no-repeat !important;
+}
+.app-shell[data-theme] .chat-panel :is(.chat-quick, .chat-compose) {
+  background: #fbfcff !important;
+}
+.app-shell[data-theme] .layout > .left-column > .upcoming-panel {
+  background-image:
+    linear-gradient(#fbfcff 55%, #fbfcff22), url("/art-upcoming.jpg") !important;
+  background-size:
+    100% 100%,
+    100% auto !important;
+}
+.app-shell[data-theme] .layout > .left-column > .match-day-panel {
+  background-image: none !important;
+  padding-bottom: 20px;
+}
+.app-shell[data-theme] .br-ai {
+  background:
+    url("/robot.png") right bottom / auto 70% no-repeat,
+    #f2f0ff !important;
+}
+/* Footer */
+.app-shell[data-theme] .end-footer {
+  align-items: center;
+  padding: 16px 24px;
+  border: 1px solid;
+  border-radius: 18px;
+}
+.app-shell[data-theme] .end-footer nav,
+.app-shell[data-theme] .end-footer .socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.app-shell[data-theme] .end-footer nav button {
+  border: 0;
+  background: none;
+  color: #0d1b57;
+  font: inherit;
+  cursor: pointer;
+}
+.app-shell[data-theme] .end-footer .socials :is(a, span) {
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.app-shell[data-theme] .end-footer .socials span {
+  opacity: 0.45;
+}
+.app-shell[data-theme] .end-footer p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* Light theme: clear old dark backgrounds and fix contrast */
+html body .app-shell[data-theme] .layout > .left-column > .panel,
+html body .app-shell[data-theme] .bottom-row > .panel.br-card,
+html body .app-shell[data-theme] .layout > .right-column > .panel,
+html body .app-shell[data-theme] .layout > .ask-dock .ask-panel {
+  background: #fbfcff !important;
+  border: 1px solid #cfd8fb !important;
+  color: #0d1b57 !important;
+  opacity: 1;
+}
+html body .app-shell[data-theme] .layout > .left-column > .panel::before,
+html body .app-shell[data-theme] .layout > .left-column > .panel::after,
+html body .app-shell[data-theme] .bottom-row .panel::before,
+html body .app-shell[data-theme] .bottom-row .panel::after {
+  display: none !important;
+}
+html body .app-shell[data-theme] .layout > .left-column > .panel *,
+html body .app-shell[data-theme] .bottom-row .panel *,
+html body .app-shell[data-theme] .right-column .panel *,
+html body .app-shell[data-theme] .ask-dock .ask-panel * {
+  color: #0d1b57 !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+html
+  body
+  .app-shell[data-theme]
+  .left-column
+  :is(
+    .match-card,
+    .match-list-panel button,
+    .upcoming-row,
+    .upcoming-panel button,
+    .match-day-stats > *,
+    .match-day-note,
+    .insight-score,
+    .insight-stats > *,
+    .last-delivery,
+    blockquote
+  ),
+html body .app-shell[data-theme] .desktop-match-insights :is(div, article, p),
+html body .app-shell[data-theme] .right-column .panel:not(.chat-panel) button {
+  background: #eef1ff !important;
+  border-color: #cfd8fb !important;
+  box-shadow: none !important;
+}
+html body .app-shell[data-theme] .match-card-team :is(span, b) {
+  font-size: 14px;
+}
+html body .app-shell[data-theme] .match-card-team .card-flag[data-team] {
+  color: transparent !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  .panel
+  :is([class*="live-"], .live-pill, .match-card-status [class*="live"]),
+html body .app-shell[data-theme] .match-card [class*="live"] {
+  background-color: #d9113a !important;
+  color: #fff !important;
+}
+html body .app-shell[data-theme] .panel .match-card [class*="live"] * {
+  color: #fff !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  .panel
+  :is(.br-ai button, .insight-refresh, .voice-btn, .send-btn) {
+  background: #1668ff !important;
+  color: #fff !important;
+}
+/* Leaderboard */
+html body .app-shell[data-theme] .br-card h2 {
+  display: block;
+  visibility: visible;
+  font-size: 1.2rem;
+}
+html body .app-shell[data-theme] .br-card p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+/* AI highlights: small robot */
+html body .app-shell[data-theme] .bottom-row > .panel.br-ai {
+  background: #fbfcff url("/robot.png") right 14px bottom 14px / auto 90px
+    no-repeat !important;
+  padding-right: 100px;
+}
+/* Fan chat */
+html body .app-shell[data-theme] .right-column .panel.chat-panel .chat-body {
+  background:
+    linear-gradient(#f4f6fff2, #f4f6fff2),
+    url("/chat-bg.jpg") 92% bottom / cover no-repeat !important;
+}
+html body .app-shell[data-theme] .right-column .panel.chat-panel .chat-bubble {
+  background: #fff !important;
+  border: 1px solid #b9c6f5 !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  .right-column
+  .panel.chat-panel
+  .chat-bubble
+  :is(b, p, time, button) {
+  color: #0d1b57 !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  .right-column
+  .panel.chat-panel
+  .chat-member-avatar {
+  background: #1b2f7a !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  .right-column
+  .panel.chat-panel
+  .chat-member-avatar
+  * {
+  color: #fff !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  .right-column
+  .panel.chat-panel
+  .chat-header
+  .chat-avatar {
+  background: #1b2f7a url("/chat-avatar.png") center / cover !important;
+}
+html body .app-shell[data-theme] .right-column .panel.chat-panel .chat-day {
+  background: #e4e9ff !important;
+}
+html body .app-shell[data-theme] .right-column .panel .send-btn {
+  color: #fff !important;
+}
+/* White-on-blue controls */
+html
+  body
+  .app-shell[data-theme]
+  .panel
+  :is(button.active, button[aria-pressed="true"]) {
+  background: #1668ff !important;
+  color: #fff !important;
+}
+html body .app-shell[data-theme] .brand,
+html body .app-shell[data-theme] .topbar .brand :is(span, b) {
+  color: #0d1b57 !important;
+}
+
+/* Last dark tiles (beats the older dark rules) */
+html body .app-shell[data-theme] #home .left-column .match-list-panel button,
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .left-column
+  .upcoming-panel
+  .upcoming-row,
+html body .app-shell[data-theme] #home .left-column .upcoming-panel button,
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .left-column
+  .match-day-panel
+  .match-day-stats
+  > * {
+  background: #eef1ff !important;
+  border: 1px solid #c3cef8 !important;
+  box-shadow: none !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .left-column
+  .match-list-panel
+  button[aria-pressed="true"],
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .left-column
+  .match-list-panel
+  button.active {
+  background: #1668ff !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .left-column
+  .match-list-panel
+  button[aria-pressed="true"]
+  *,
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .left-column
+  .match-list-panel
+  button.active,
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .left-column
+  .match-list-panel
+  button.active
+  * {
+  color: #fff !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .left-column
+  .upcoming-row
+  :is(time, span:last-child) {
+  color: #1256d6 !important;
+}
+html body .app-shell[data-theme] #home .left-column > .panel.upcoming-panel {
+  background:
+    linear-gradient(#fbfcff 60%, #fbfcff33),
+    url("/art-upcoming.jpg") bottom / 100% auto no-repeat,
+    #fbfcff !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .left-column
+  > .panel.desktop-match-insights {
+  background:
+    url("/art-insights.jpg") bottom / 100% auto no-repeat,
+    #fbfcff !important;
+}
+
+/* Mobile: readable heading and selected filter */
+html body .app-shell[data-theme] #home .page-intro h1 {
+  color: #0d1b57 !important;
+  -webkit-text-fill-color: #0d1b57;
+  background: none;
+  opacity: 1;
+}
+html body .app-shell[data-theme] #home .page-intro p {
+  color: #3c4a80 !important;
+  opacity: 1;
+}
+html body .app-shell[data-theme] #home .page-intro .eyebrow {
+  color: #1256d6 !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .match-list-panel
+  button:is(.active, .selected, [aria-pressed="true"], [aria-selected="true"]),
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .match-list-panel
+  button:is([class*="active"], [class*="selected"]) {
+  background: #1668ff !important;
+}
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .match-list-panel
+  button:is(
+    .active,
+    .selected,
+    [aria-pressed="true"],
+    [aria-selected="true"],
+    [class*="active"],
+    [class*="selected"]
+  ),
+html
+  body
+  .app-shell[data-theme]
+  #home
+  .match-list-panel
+  button:is([class*="active"], [class*="selected"])
+  * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+@media (max-width: 1180px) {
+  html body .app-shell[data-theme] #home .page-intro {
+    display: block;
+  }
+}
+
+/* Ask the match and Predict the over: light on every screen */
+html body #ask-panel.panel.ask-panel,
+html body .panel.prediction-panel.prediction-panel {
+  background: #fbfcff !important;
+  border: 1px solid #cfd8fb !important;
+  box-shadow: 0 6px 20px #7b8cde2e !important;
+  color: #0d1b57 !important;
+  opacity: 1;
+}
+html body #ask-panel.panel.ask-panel::after,
+html body .panel.prediction-panel.prediction-panel::before,
+html body .panel.prediction-panel.prediction-panel::after {
+  display: none !important;
+}
+html body #ask-panel.panel.ask-panel *,
+html body .panel.prediction-panel.prediction-panel * {
+  color: #0d1b57 !important;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none !important;
+  opacity: 1;
+}
+html body #ask-panel.panel.ask-panel input {
+  background: #fff !important;
+  border: 1px solid #b9c6f5 !important;
+}
+html body .panel.prediction-panel.prediction-panel button {
+  background: #eef1ff !important;
+  border: 1px solid #b9c6f5 !important;
+}
+html
+  body
+  .panel.prediction-panel.prediction-panel
+  button:is(.active, .selected, [aria-pressed="true"]),
+html body #ask-panel.panel.ask-panel .ask-form button {
+  background: #1668ff !important;
+  color: #fff !important;
+}
+html
+  body
+  .panel.prediction-panel.prediction-panel
+  button:is(.active, .selected, [aria-pressed="true"])
+  *,
+html body #ask-panel.panel.ask-panel .ask-form button * {
+  color: #fff !important;
+}
+html body #ask-panel.panel.ask-panel .voice-btn.recording {
+  background: #d9113a !important;
+}
+@media (max-width: 699px) {
+  html body #ask-panel.panel.ask-panel {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  html body #ask-panel.panel.ask-panel .ask-form .voice-btn {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
   }
 }
