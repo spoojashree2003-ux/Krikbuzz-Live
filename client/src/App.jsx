@@ -806,6 +806,52 @@ const SOCIALS = [
   ["Telegram", "✈", ""],
 ];
 
+function KbLogo() {
+  return (
+    <svg
+      className="kb-logo"
+      viewBox="0 0 100 100"
+      role="img"
+      aria-label="Krikbuzz KB logo"
+    >
+      <defs>
+        <linearGradient id="kbBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#3aa0ff" />
+          <stop offset="1" stopColor="#0a2a9c" />
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="48" fill="url(#kbBg)" />
+      <g
+        transform="skewX(-10)"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="9"
+        strokeLinejoin="round"
+      >
+        <path d="M27 27V68M52 27L30 49L52 68" />
+        <path
+          d="M58 27V68M54 27H71C86 27 86 47 71 47H58H73C90 47 90 68 73 68H54"
+          stroke="#dff1ff"
+        />
+      </g>
+      <path
+        d="M14 76H42M22 83H47M30 70H44"
+        stroke="#9fd6ff"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <circle cx="58" cy="76" r="11" fill="#fff" />
+      <path
+        d="M52 68Q61 76 56 86M57 66Q67 75 61 86"
+        fill="none"
+        stroke="#1668ff"
+        strokeWidth="1.5"
+        strokeDasharray="2 1.5"
+      />
+    </svg>
+  );
+}
+
 function BottomRow({ matchId, balls, onHighlights }) {
   const [info, setInfo] = useState("");
   const [leaders, setLeaders] = useState([]);
@@ -1108,7 +1154,7 @@ function ChatPanel({ user, token, matchId, onClose }) {
   const reactions = [
     { text: "🔥", label: "Fire" },
     { text: "👏", label: "Applause" },
-    { text: "😮", label: "Surprised" },
+    { text: "😍", label: "Love it" },
     { text: "🏏", label: "Cricket" },
     { text: "🎉", label: "Celebrate" },
   ];
@@ -1779,6 +1825,7 @@ function Dashboard({
   const [activeView, setActiveView] = useState("live");
   const [chatOpen, setChatOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(
     () => window.matchMedia("(max-width: 760px)").matches,
   );
@@ -1794,6 +1841,12 @@ function Dashboard({
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 760px)");
+    const update = () => setIsMobile(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
   const [liveData, setLiveData] = useState(null);
   const [upcomingData, setUpcomingData] = useState(null);
   const [externalDetails, setExternalDetails] = useState(null);
@@ -1802,7 +1855,6 @@ function Dashboard({
   const [allBallsLoading, setAllBallsLoading] = useState(false);
   const [allBallsError, setAllBallsError] = useState("");
   const [selected, setSelected] = useState("");
-  const [mobileScoreboardMatch, setMobileScoreboardMatch] = useState("");
   const [summary, setSummary] = useState(null);
   const [pageError, setPageError] = useState("");
   const [insightsRefreshing, setInsightsRefreshing] = useState(false);
@@ -2153,7 +2205,6 @@ function Dashboard({
   };
   const navigate = (view) => {
     setActiveView(view);
-    if (view !== "live") setMobileScoreboardMatch("");
     setSettingsOpen(false);
     const targets = {
       live: "scoreboard-panel",
@@ -2161,11 +2212,7 @@ function Dashboard({
       predict: "prediction-panel",
       ask: "ask-panel",
     };
-    if (window.matchMedia("(max-width: 760px)").matches) {
-      // On mobile, each nav item behaves like its own screen rather than a long-page anchor.
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
+    // Mobile navigation is an in-page shortcut; all dashboard sections stay mounted and visible.
     document
       .getElementById(targets[view] || targets.live)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2373,12 +2420,6 @@ function Dashboard({
       ?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
-  const showMobileScoreboard =
-    !isMobile ||
-    (activeView === "live" &&
-      mobileScoreboardMatch &&
-      String(mobileScoreboardMatch) === String(selected));
-
   const mobileChatPortal = chatOpen
     ? createPortal(
         <div
@@ -2443,7 +2484,6 @@ function Dashboard({
 
   const predictionPanel = (
     <PredictionPanel
-      hidden={isMobile && activeView !== "predict"}
       token={token}
       liveExternal={liveExternal}
       onLeaderboard={loadLeaderboard}
@@ -2458,13 +2498,7 @@ function Dashboard({
       notificationsEnabled={notificationsEnabled}
     />
   );
-  const askPanel = (
-    <AskMatch
-      hidden={isMobile && activeView !== "ask"}
-      token={token}
-      matchId={selected}
-    />
-  );
+  const askPanel = <AskMatch token={token} matchId={selected} />;
 
   return (
     <>
@@ -2474,6 +2508,146 @@ function Dashboard({
         data-mobile-view={activeView}
       >
         <header className="topbar">
+          <div className="mobile-header-design">
+            <div className="mobile-header-brand-row">
+              <a
+                className="mobile-header-brand"
+                href="#home"
+                aria-label="Krikbuzz Live home"
+              >
+                <KbLogo />
+                <span className="mobile-header-brand-copy">
+                  <strong>
+                    Krikbuzz <em>LIVE</em>
+                  </strong>
+                  <small>Where Cricket Meets Its Fans.</small>
+                </span>
+              </a>
+              <div className="mobile-header-actions">
+                <button
+                  className="mobile-header-profile"
+                  type="button"
+                  onClick={() => setSettingsOpen(true)}
+                  aria-label="Open profile and settings"
+                  title="Profile and settings"
+                >
+                  {user.avatar ? (
+                    <img src={user.avatar} alt="" />
+                  ) : (
+                    (user.name || user.username || "F")
+                      .slice(0, 1)
+                      .toUpperCase()
+                  )}
+                </button>
+                <button
+                  className={`mobile-header-menu-trigger ${mobileMenuOpen ? "active" : ""}`}
+                  type="button"
+                  aria-label="Open navigation menu"
+                  aria-expanded={mobileMenuOpen}
+                  aria-haspopup="true"
+                  onClick={() => setMobileMenuOpen((open) => !open)}
+                >
+                  <span aria-hidden="true">⋮</span>
+                </button>
+                {mobileMenuOpen && (
+                  <>
+                    <button
+                      className="mobile-menu-backdrop"
+                      type="button"
+                      aria-label="Close menu"
+                      onClick={() => setMobileMenuOpen(false)}
+                    />
+                    <nav
+                      className="mobile-more-menu"
+                      aria-label="More navigation options"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigate("live");
+                          setMobileMenuOpen(false);
+                        }}
+                      >
+                        <UiIcon name="live" size={16} /> Live scores
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigate("upcoming");
+                          setMobileMenuOpen(false);
+                        }}
+                      >
+                        <UiIcon name="calendar" size={16} /> Upcoming fixtures
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigate("live");
+                          setMatchTab("completed");
+                          setMobileMenuOpen(false);
+                        }}
+                      >
+                        <UiIcon name="target" size={16} /> Completed matches
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigate("predict");
+                          setMobileMenuOpen(false);
+                        }}
+                      >
+                        <UiIcon name="target" size={16} /> Fan predictions
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigate("ask");
+                          setMobileMenuOpen(false);
+                        }}
+                      >
+                        <UiIcon name="ask" size={16} /> Ask the match
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSettingsOpen(true);
+                          setMobileMenuOpen(false);
+                        }}
+                      >
+                        <UiIcon name="ask" size={16} /> Profile & settings
+                      </button>
+                    </nav>
+                  </>
+                )}
+              </div>
+            </div>
+            <nav className="mobile-header-links" aria-label="Match navigation">
+              <button
+                type="button"
+                className={activeView === "live" ? "active" : ""}
+                onClick={() => navigate("live")}
+              >
+                <UiIcon name="live" size={14} /> Live scores
+              </button>
+              <button
+                type="button"
+                className={activeView === "predict" ? "active" : ""}
+                onClick={() => navigate("predict")}
+              >
+                <UiIcon name="target" size={14} /> Fan predictions
+              </button>
+              <button
+                type="button"
+                className={activeView === "ask" ? "active" : ""}
+                onClick={() => navigate("ask")}
+              >
+                <UiIcon name="ask" size={14} /> Ask the match
+              </button>
+            </nav>
+            <div className="mobile-header-respect">
+              <span>★</span> Cricket, Connected.
+            </div>
+          </div>
           <a className="brand" href="#home">
             <span>🏏</span> Krikbuzz <em>Live</em>
           </a>
@@ -2644,11 +2818,11 @@ function Dashboard({
         <main className="page" id="home">
           <footer className="site-footer">
             <div className="footer-brand">
-              <span>🏏</span>
+              <KbLogo />
               <b>
                 Krikbuzz <em>Live</em>
               </b>
-              <small>Every ball. Every fan. One match centre.</small>
+              <small>Where Cricket Meets Its Fans.</small>
             </div>
             <div className="footer-links">
               <button onClick={() => navigate("live")}>Live scores</button>
@@ -2656,13 +2830,23 @@ function Dashboard({
                 Fan predictions
               </button>
               <button onClick={() => navigate("ask")}>Ask the match</button>
+              <button
+                type="button"
+                className="banner-profile"
+                onClick={() => setSettingsOpen(true)}
+                aria-label="Open profile and settings"
+                title="Profile and settings"
+              >
+                {user.avatar ? (
+                  <img src={user.avatar} alt="" />
+                ) : (
+                  (user.name || user.username || "F").slice(0, 1).toUpperCase()
+                )}
+              </button>
             </div>
             <p>Stay respectful in the stands. Enjoy the game.</p>
           </footer>
-          <div
-            className="page-intro"
-            hidden={isMobile && activeView !== "live"}
-          >
+          <div className="page-intro">
             <div>
               <p className="eyebrow">MATCH CENTRE · LIVE UPDATES</p>
               <h1>Live cricket, all in one place.</h1>
@@ -2674,9 +2858,16 @@ function Dashboard({
               className={`notify-btn ${notificationsEnabled ? "enabled" : "disabled"}`}
               onClick={toggleNotifications}
               aria-pressed={notificationsEnabled}
+              aria-label={
+                notificationsEnabled
+                  ? "Match alerts are on. Tap to turn off."
+                  : "Get match alerts"
+              }
             >
-              <UiIcon name="bell" size={15} /> Notifications{" "}
-              {notificationsEnabled ? "on · Turn off" : "off · Turn on"}
+              <UiIcon name="bell" size={17} />
+              <span>
+                {notificationsEnabled ? "Match alerts on" : "Get match alerts"}
+              </span>
             </button>
           </div>
           {pageError && (
@@ -2698,7 +2889,6 @@ function Dashboard({
               <section
                 className="panel panel-pad match-list-panel"
                 id="match-list-panel"
-                hidden={isMobile && activeView !== "live"}
               >
                 <div className="section-heading">
                   <div>
@@ -2737,7 +2927,12 @@ function Dashboard({
                         selected={String(selected) === String(match.id)}
                         onClick={() => {
                           setSelected(String(match.id));
-                          setMobileScoreboardMatch(String(match.id));
+                          document
+                            .getElementById("scoreboard-panel")
+                            ?.scrollIntoView({
+                              behavior: "smooth",
+                              block: "start",
+                            });
                           setExternalDetails(null);
                           setExternalScorecard(null);
                           setSummary(null);
@@ -2773,7 +2968,6 @@ function Dashboard({
               <section
                 className="panel panel-pad upcoming-panel"
                 id="upcoming-panel"
-                hidden={isMobile && activeView !== "upcoming"}
               >
                 <div className="section-heading">
                   <div>
@@ -2792,7 +2986,12 @@ function Dashboard({
                       key={match.id}
                       onClick={() => {
                         setSelected(String(match.id));
-                        setMobileScoreboardMatch("");
+                        document
+                          .getElementById("scoreboard-panel")
+                          ?.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
                         setExternalDetails(null);
                         setExternalScorecard(null);
                         setSummary(null);
@@ -2828,37 +3027,28 @@ function Dashboard({
                   </p>
                 )}
               </section>
-              <section
-                className="panel match-day-panel"
-                id="match-day-panel"
-                hidden={isMobile}
-              >
+              <section className="panel match-day-panel" id="match-day-panel">
                 <div className="section-heading">
-                  <div>
-                    <p className="eyebrow">YOUR MATCH DESK</p>
-                    <h2>Match day at a glance</h2>
-                  </div>
-                  <span className="match-day-icon">
-                    <UiIcon name="live" size={18} />
+                  <h2>🏆 Match Day at a Glance</h2>
+                  <span className="match-day-icon" aria-hidden="true">
+                    📅
                   </span>
                 </div>
                 <div className="match-day-stats">
-                  <div>
-                    <b>{realLive.length}</b>
-                    <small>Live & recent matches</small>
-                  </div>
-                  <div>
-                    <b>{realUpcoming.length}</b>
-                    <small>Upcoming fixtures</small>
-                  </div>
-                  <div>
-                    <b>{allMatchBalls.length}</b>
-                    <small>Available deliveries</small>
-                  </div>
-                  <div>
-                    <b>{currentBatters.length}</b>
-                    <small>Batters identified</small>
-                  </div>
+                  {[
+                    ["📺", "Live & Recent Matches", realLive.length],
+                    ["🗓️", "Upcoming Fixtures", realUpcoming.length],
+                    ["🏏", "Available Deliveries", allMatchBalls.length],
+                    ["👥", "Batters Identified", currentBatters.length],
+                  ].map(([icon, label, value]) => (
+                    <div className="md-row" key={label}>
+                      <span>
+                        <i aria-hidden="true">{icon}</i>
+                        {label}
+                      </span>
+                      <b>{value}</b>
+                    </div>
+                  ))}
                 </div>
                 <p className="match-day-note">
                   {selectedUpcoming
@@ -2871,7 +3061,6 @@ function Dashboard({
               <section
                 className="panel desktop-match-insights"
                 aria-live="polite"
-                hidden={isMobile}
               >
                 <div className="section-heading">
                   <div>
@@ -2999,11 +3188,7 @@ function Dashboard({
             </aside>
 
             <section className="middle-column">
-              <article
-                className="panel scoreboard-panel"
-                id="scoreboard-panel"
-                hidden={isMobile && !showMobileScoreboard}
-              >
+              <article className="panel scoreboard-panel" id="scoreboard-panel">
                 <div className="scoreboard-top">
                   <div>
                     <p className="eyebrow">{stateLabel}</p>
@@ -3292,7 +3477,7 @@ function Dashboard({
                 )}
               </article>
               {summary && (
-                <section className="panel summary-panel" hidden={isMobile}>
+                <section className="panel summary-panel">
                   <div className="section-heading">
                     <h2>Innings summary</h2>
                     <button onClick={() => setSummary(null)}>Close</button>
